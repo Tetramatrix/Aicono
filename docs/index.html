@@ -19,15 +19,15 @@
      crossorigin="anonymous"></script>
 
 <title>Aicono - 🚀 AI Intelligent Desktop Icon Autopilot</title>
-<meta name="description" content="Aicono automatically organizes your cluttered Windows desktop using AI. Group icons intelligently, arrange them neatly – free and portable!">
+<meta name="description" content="Aicono organizes your desktop with AI and groups every source you point it at: icons, folders, Git repositories, system logs and music archives. Free, portable, and rebuilt in Rust and Tauri.">
 <meta property="og:title" content="Aicono - 🚀 AI Intelligent Desktop Icon Autopilot">
-<meta property="og:description" content="Transform your messy desktop into an organized workspace with AI-powered icon grouping and layout!">
+<meta property="og:description" content="Group desktop icons, folders, Git repositories, system logs and music archives with AI. Free, portable, and rebuilt in Rust and Tauri.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tetramatrix.github.io/Aicono/">
 <meta property="og:image" content="https://tetramatrix.github.io/Aicono/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aicono - 🚀 AI Intelligent Desktop Icon Autopilot">
-<meta name="twitter:description" content="Transform your messy desktop into an organized workspace with AI-powered icon grouping and layout!">
+<meta name="twitter:description" content="Group desktop icons, folders, Git repositories, system logs and music archives with AI. Free, portable, and rebuilt in Rust and Tauri.">
 <meta name="twitter:image" content="https://tetramatrix.github.io/Aicono/og-image.png">
   <link rel="icon" type="image/png" href="logo-3.png">
   <link rel="canonical" href="https://tetramatrix.github.io/Aicono/">
@@ -45,6 +45,14 @@
       "applicationCategory": "Productivity, DesktopUtility",
       "offers": { "@type": "Offer", "price": "0" },
       "screenshot": ["desktop_clutter.png", "desktop_clean2.png", "main.png"],
+      "featureList": [
+        "AI icon and folder grouping inside a configurable working area",
+        "Multi source classification and grouping across icons, folders, Git repositories, logs and music archives",
+        "Local and remote Git repository analysis grouped into boards",
+        "Log file and platform log analysis for Windows 11 System and Application, journald and the macOS unified log",
+        "Music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm",
+        "State of the art Rust and Tauri desktop shell with native window management, system tray and native menus"
+      ],
       "url": "https://tetramatrix.github.io/Aicono/",
       "downloadUrl": "https://github.com/Tetramatrix/Aicono/raw/refs/heads/main/docs/Aicono.exe",
       "softwareVersion": "1.0.13",
@@ -99,6 +107,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Disable Windows Auto-Arrange for best results. Right-click your Desktop > View > uncheck Auto-arrange icons. Aicono needs full control to arrange your layout correctly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Aicono group anything besides desktop icons?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Besides desktop icons and folders, Aicono opens Git repositories from local paths or remote URLs, standard log files and platform logs such as Windows 11 System and Application, journald on Linux and the macOS unified log, and music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm. Each source becomes its own board on the workspace canvas, so you can review, rename and reopen the groups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the interface rebuilt in Rust and Tauri?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The desktop interface is a native Rust and Tauri application with native window management, system tray integration and native menus. It renders crisply and uses less memory than the previous shell, and it still ships as one portable executable."
           }
         }
       ]
@@ -1117,6 +1141,25 @@ nav.scrolled {
   display: none;
 }
 @media (min-width: 640px) { .model-desc { display: block; } }
+.source-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  max-width: 820px;
+  margin: 0 auto var(--space-8);
+}
+.source-chip {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: var(--color-surface-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: var(--space-1) var(--space-3);
+  white-space: nowrap;
+}
+
 .model-tag {
   font-size: var(--text-xs);
   font-weight: 600;
@@ -1522,6 +1565,7 @@ footer {
   <div class="nav-links" id="navLinks">
     <a href="index.html">Home</a>
     <a href="#features">Features</a>
+    <a href="#sources">Sources</a>
     <a href="#overview">Overview</a>
     <a href="#setup">Setup</a>
     <a href="support.html">Support</a>
@@ -1536,11 +1580,11 @@ footer {
 <section class="hero">
   <div class="hero-eyebrow">
     <span class="badge-dot" style="background:var(--color-primary)"></span>
-    AI Desktop Organizer / Free &amp; Portable
+    AI Desktop Organizer / Rust + Tauri / Free &amp; Portable
   </div>
   <h1>Clean desktop.<br><em>Zero effort.</em></h1>
   <p class="hero-sub">
-    Aicono uses AI to automatically organize your cluttered Windows desktop. Group icons by category, arrange them neatly, and keep your workspace clean.
+    Aicono uses AI to organize your desktop and everything around it. Group icons, folders, Git repositories, system logs and music history archives into boards you can review, adjust and reopen.
   </p>
   <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin:0 auto var(--space-8);max-width:520px;">
     Runs from a USB stick. No install, no account, no cloud sync.
@@ -1576,6 +1620,78 @@ footer {
     <div class="stat">
       <span class="stat-number">Local</span>
       <span class="stat-label">Privacy First</span>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section class="section section-alt" id="sources">
+  <div class="section-header">
+    <h2>One classifier. <em>Every source.</em></h2>
+    <p>The desktop was the beginning. Aicono reads every source you keep and turns each one into a board you can group, review and reopen.</p>
+  </div>
+  <div class="source-chips" aria-label="Sources Aicono can group">
+    <span class="source-chip">Desktop icons</span>
+    <span class="source-chip">Folders</span>
+    <span class="source-chip">Local Git</span>
+    <span class="source-chip">Remote Git</span>
+    <span class="source-chip">Log files</span>
+    <span class="source-chip">Windows 11 logs</span>
+    <span class="source-chip">journald</span>
+    <span class="source-chip">macOS logs</span>
+    <span class="source-chip">ListenBrainz</span>
+    <span class="source-chip">Spotify</span>
+    <span class="source-chip">YouTube Music</span>
+    <span class="source-chip">Apple Music</span>
+    <span class="source-chip">Last.fm</span>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card large">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <h3>Built again in Rust and Tauri <span class="model-tag free">NEW</span></h3>
+      <p>The entire interface is a native Rust and Tauri application. Windows open and move like native windows, the system tray and the menus belong to the operating system, and text and icons render crisply at any scale. It starts faster and keeps a smaller memory footprint than the previous shell, and it still ships as one portable executable.</p>
+    </div>
+    <div class="feature-card large">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+      </div>
+      <h3>Music history from five services <span class="model-tag free">NEW</span></h3>
+      <p>Open a ListenBrainz, Spotify, YouTube Music, Apple Music or Last.fm export where it already sits. Aicono reads the archive, keeps every artist rather than a sample, classifies them into groups, and lays the groups out as a board that belongs to that folder. Review the categories before grouping, rename or drop what does not fit, and reopen the board later.</p>
+      <p>The same archive becomes a listening history you can question in plain language: top artists this year, hours per month, the tracks you skip, the artists you stopped playing years ago. Answers come from the archive itself, so there is no account to connect and nothing to sync.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 6h4a2 2 0 0 1 2 2v1"/><path d="M9 18h4a2 2 0 0 0 2-2v-1"/>
+        </svg>
+      </div>
+      <h3>Git, local and remote</h3>
+      <p>Open a local repository in place, or paste a remote URL and Aicono keeps a local clone. It reads the commit history, groups commits by the area of work they describe, and turns the result into a board you can search and reopen.</p>
+      <p>Ask things like &quot;Which part of this repository changed most last month?&quot; or &quot;When did the authentication work land?&quot;</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16v16H4z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/>
+        </svg>
+      </div>
+      <h3>Standard and platform logs</h3>
+      <p>Drop in a single log file or a whole folder of logs, or read the platform logs directly: Windows 11 System and Application channels, journald on Linux, and the macOS unified log. Aicono aggregates thousands of events, groups them by event kind, and turns the raw stream into a board you can question. What failed after the last update stops being a wall of text.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/>
+        </svg>
+      </div>
+      <h3>Desktop icons and folders, still the default</h3>
+      <p>The desktop remains the source Aicono was built for. Pick a working area, let the classifier group the icons, then adjust every group in the WYSIWYG editor. Folder boards work the same way, and each source keeps its own board, so a desktop cleanup and a music archive never share a layout.</p>
     </div>
   </div>
 </section>
@@ -1667,6 +1783,7 @@ footer {
     <div class="overview-text">
       <p><strong>Aicono is your AI-powered desktop icon organizer.</strong> Unlike manual cleanup tools that require constant rework, Aicono builds an understanding of your desktop icons and groups them logically – Work, Games, Utilities, and more. Open it tomorrow and it remembers your preferences.</p>
       <p>Visualize your desktop structure, fine-tune with a drag-and-drop WYSIWYG editor, and let Aicono arrange everything without overlaps. Everything runs on your machine. Your files stay yours.</p>
+      <p>That same classifier now reaches beyond the desktop. Folders, local and remote Git repositories, standard log files, Windows 11 and platform logs, and music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm all become boards with their own groups. The interface itself is a native Rust and Tauri shell, with native windows, tray and menus.</p>
     </div>
     <div class="overview-video" style="background:var(--color-surface-2);border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--color-border);padding-bottom:0;height:auto;">
       <img src="main.png" alt="Aicono Main Window" style="width:100%;height:auto;display:block;margin:0;">
@@ -1745,8 +1862,8 @@ footer {
           <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
         </svg>
       </div>
-      <h3>AI-powered icon grouping</h3>
-      <p>Aicono analyzes your desktop icons using AI and groups them by semantic meaning – Work, Games, Utilities, and more. The built-in lightweight model works offline; connect larger models through Lemonade, Ollama, or cloud APIs for better accuracy.</p>
+      <h3>AI-powered icon grouping <span class="model-tag free">NEW</span></h3>
+      <p>One classifier runs across every source: desktop icons, folders, Git repositories, log files and music archives. Groups follow meaning rather than file type, whatever the source. The built-in lightweight model works offline; connect larger models through Lemonade, Ollama, or cloud APIs for better accuracy.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon">
@@ -2099,6 +2216,14 @@ footer {
     <details class="faq-item">
       <summary>What happens if Windows Auto-Arrange is on?</summary>
       <p>Disable Windows Auto-Arrange for best results. Right-click your Desktop &gt; View &gt; uncheck Auto-arrange icons. Aicono needs full control to arrange your layout.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can Aicono group anything besides desktop icons?</summary>
+      <p>Yes. Besides desktop icons and folders, Aicono opens Git repositories from local paths or remote URLs, standard log files and platform logs such as Windows 11 System and Application, journald on Linux and the macOS unified log, and music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm. Each source becomes its own board on the workspace canvas, so you can review, rename and reopen the groups.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is the interface rebuilt in Rust and Tauri?</summary>
+      <p>Yes. The desktop interface is a native Rust and Tauri application with native window management, system tray integration and native menus. It renders crisply and uses less memory than the previous shell, and it still ships as one portable executable.</p>
     </details>
   </div>
 </section>
