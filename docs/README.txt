@@ -1,9 +1,9 @@
 # Aicono - AI intelligent desktop icon autopilot
 
-Aicono organizes a cluttered Windows desktop automatically by grouping icons with AI and arranging them into a neat, overlap-free layout with a live visual preview. It runs portable with sane defaults out of the box, and features a full WYSIWYG canvas editor for visual fine-tuning.
+Aicono organizes a cluttered Windows desktop automatically by classifying icons with AI and grouping them, and arranging them into a neat, overlap-free layout with a live visual preview. It runs portable with sane defaults out of the box, and features a full WYSIWYG canvas editor for visual fine-tuning.
 
 ### Key features
-- Zero AI knowledge required: download, extract, run; default settings deliver grouping and layout on Windows 10/11 64‑bit.
+- Zero AI knowledge required: download, extract, run; default settings deliver classification, grouping and layout on Windows 10/11 64‑bit.
 
 🧠 Advanced Model Management: Connect to multiple cloud, on-prem and local LLM backends including OpenAI, Mistral, Lemonade, Llamacpp, LM Studio, Ollama and mnany other compatible services. The model manager lists all available models and allows users to activate or deactivate models as needed for specific tasks.
 es:
@@ -30,7 +30,7 @@ es:
 ### Technical Implementation
 
 #### AI Model Performance
-Aicono uses AI models to intelligently group desktop icons based on semantic meaning and logical relationships. The built-in default model is lightweight and works offline, but may not always classify icons perfectly, especially for less common applications. For optimal performance, we recommend using Llama 3.1 8b Instruct or higher models. Processing time depends entirely on the number of desktop icons - fewer icons mean faster processing times. Naturally, the best performance is achieved with paid cloud services.
+Aicono uses AI models to intelligently classify and group desktop icons based on semantic meaning and logical relationships. The built-in default model is lightweight and works offline, but may not always classify icons perfectly, especially for less common applications. For optimal performance, we recommend using Llama 3.1 8b Instruct or higher models. Processing time depends entirely on the number of desktop icons - fewer icons mean faster processing times. Naturally, the best performance is achieved with paid cloud services.
 
 #### Hardware Requirements
 - Built-in Models: Range from 1B parameter (806MB) to 20B parameter (12-16GB)
@@ -52,7 +52,7 @@ AI Integration: Supports connection to both on-prem and cloud-based AI services:
 - Cloud Services: OpenAI, Mistral, and other cloud-based AI platforms (paid services provide the best performance)
 - Configuration: Switch between different AI backends based on requirements
 
-Note: Larger models can provide better grouping, but require more memory and processing power. Processing time is directly proportional to the number of icons - fewer icons result in faster processing. For the best performance, especially with large desktops, we recommend using paid cloud services.
+Note: Larger models can provide better classification and grouping, but require more memory and processing power. Processing time is directly proportional to the number of icons - fewer icons result in faster processing. For the best performance, especially with large desktops, we recommend using paid cloud services.
 
 
 ### 🌐 Installation & Setup
@@ -189,7 +189,7 @@ for optimal performance and efficiency.
 
 # 🚀 Sorana - Visual AI Workspace
 
-🧠 Sorana is an AI-powered visual workspace that transforms how you organize and interact with digital files. Using semantic AI analysis, it automatically groups related files and folders onto a spatial 2D canvas, replacing traditional hierarchies with intuitive visual layouts. Build drag-and-drop workspaces and no-code agent pipelines, connect to on-prem or cloud AI backends (OpenAI, Mistral, LLamacpp, Lemonade, Ollama), and keep your data under your control.
+🧠 Sorana is an AI-powered visual workspace that transforms how you organize and interact with digital files. Using semantic AI analysis, it automatically classifies and groups related files and folders onto a spatial 2D canvas, replacing traditional hierarchies with intuitive visual layouts. Build drag-and-drop workspaces and no-code agent pipelines, connect to on-prem or cloud AI backends (OpenAI, Mistral, LLamacpp, Lemonade, Ollama), and keep your data under your control.
 
 🌐 Website: https://tetramatrix.github.io/Sorana/
 📰 Softpedia: https://www.softpedia.com/get/System/File-Management/Sorana.shtml
