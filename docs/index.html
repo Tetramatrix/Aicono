@@ -264,7 +264,8 @@ nav.scrolled {
   color: var(--color-text);
   text-decoration: none;
 }
-.nav-links { display: flex; align-items: center; gap: var(--space-4); }
+.nav-links { display: flex; align-items: center; gap: var(--space-3); }
+/* --space-3 rather than --space-4: each gap saved keeps both download pills inside a 1024px bar. */
 /* Nav items keep their own width, so a tight bar never breaks a pill label in two. */
 .nav-links > * { flex: 0 0 auto; white-space: nowrap; }
 .nav-links a {
