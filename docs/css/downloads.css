@@ -1,8 +1,8 @@
-/* Aicono download dialog.
+/* Aicono download dialogs.
  *
- * Shared by index.html and support.html so a modal change is made once.
- * The markup lives in js/downloads-dialog.js, which downloads.js mounts
- * before it wires the open and close handlers.
+ * One dialog per platform, shared by index.html and support.html so a modal
+ * change is made once. The markup lives in js/downloads-dialog.js, which
+ * downloads.js mounts before it wires the open and close handlers.
  */
 
 .download-modal-overlay {
@@ -114,7 +114,7 @@ body.modal-open { overflow: hidden; }
 }
 
 /* Opening buttons that ask the visitor to choose a Linux package. */
-.btn-primary[data-download-focus]::after { content: " ▾"; font-size: 0.9em; }
+.btn-primary[data-download-open="linux"]::after { content: " ▾"; font-size: 0.9em; }
 
 /* Install commands shown next to the download options. */
 .cmd {

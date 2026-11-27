@@ -7,7 +7,7 @@
  * carries the version, maps the Linux portable, .deb and .rpm roles to the
  * asset that release actually contains and refreshes the labels marked
  * data-download-label, fills the version pills from VER_Aicono.txt, and
- * drives the download dialog.
+ * drives the Windows and Linux download dialogs.
  *
  * Every link keeps a working fallback: the release page for the latest
  * build, and the repository copy for the legacy build. A rate limit or an
@@ -138,39 +138,55 @@
       .catch(function () { /* keep the static fallback visible */ });
   }
 
+  var MODALS = {
+    windows: 'downloadModalWindows',
+    linux: 'downloadModalLinux'
+  };
+
   function initModal() {
-    var modal = document.getElementById('downloadModal');
-    if (!modal) return;
-    var openers = document.querySelectorAll('[data-download-open]');
+    var overlays = document.querySelectorAll('.download-modal-overlay');
+    if (!overlays.length) return;
     var lastFocus = null;
-    function openModal(event) {
-      event.preventDefault();
-      var opener = event.currentTarget;
-      var groupName = opener.getAttribute('data-download-focus');
-      lastFocus = opener;
-      modal.hidden = false;
-      document.body.classList.add('modal-open');
-      var target = groupName
-        ? modal.querySelector('[data-download-group="' + groupName + '"] a[data-download]')
-        : null;
-      var focusTarget = target || modal.querySelector('[data-download-close]');
-      if (focusTarget) focusTarget.focus();
-    }
-    function closeModal() {
-      modal.hidden = true;
+
+    function closeModal(overlay) {
+      overlay.hidden = true;
       document.body.classList.remove('modal-open');
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
+
+    function openModal(event) {
+      event.preventDefault();
+      var opener = event.currentTarget;
+      var platform = opener.getAttribute('data-download-open') || 'windows';
+      var modal = document.getElementById(MODALS[platform] || MODALS.windows);
+      if (!modal) return;
+      lastFocus = opener;
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      var focusTarget = modal.querySelector('.download-option') || modal.querySelector('[data-download-close]');
+      if (focusTarget) focusTarget.focus();
+    }
+
+    var openers = document.querySelectorAll('[data-download-open]');
     for (var i = 0; i < openers.length; i++) {
       openers[i].addEventListener('click', openModal);
     }
-    var close = modal.querySelector('[data-download-close]');
-    if (close) close.addEventListener('click', closeModal);
-    modal.addEventListener('click', function (event) {
-      if (event.target === modal) closeModal();
-    });
+
+    for (var j = 0; j < overlays.length; j++) {
+      (function (overlay) {
+        var close = overlay.querySelector('[data-download-close]');
+        if (close) close.addEventListener('click', function () { closeModal(overlay); });
+        overlay.addEventListener('click', function (event) {
+          if (event.target === overlay) closeModal(overlay);
+        });
+      })(overlays[j]);
+    }
+
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !modal.hidden) closeModal();
+      if (event.key !== 'Escape') return;
+      for (var k = 0; k < overlays.length; k++) {
+        if (!overlays[k].hidden) closeModal(overlays[k]);
+      }
     });
   }
 
