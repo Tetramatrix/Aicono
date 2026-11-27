@@ -1487,8 +1487,8 @@ footer {
   margin-bottom: var(--space-2);
 }
 
-/* ── MOBILE ── */
-@media (max-width: 768px) {
+/* ── NAV (collapses before the two download buttons can overflow) ── */
+@media (max-width: 1120px) {
   #menuToggle { display: block !important; }
   .nav-links {
     display: none;
@@ -1506,6 +1506,10 @@ footer {
   .nav-links.open { display: flex; }
   .nav-links a { padding: var(--space-2) 0; }
   nav { position: relative; }
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
   .hero { padding: var(--space-12) var(--space-5); }
   .showcase { padding: 0 var(--space-4) var(--space-16); }
   .section { padding: var(--space-12) var(--space-4); }
@@ -1761,6 +1765,7 @@ footer {
     <a href="support.html">Support</a>
     <a href="#discover">Discover</a>
     <a href="https://github.com/Tetramatrix/Aicono/releases/latest" class="btn-primary" data-download-open aria-haspopup="dialog" aria-controls="downloadModal">Download Windows</a>
+    <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal">Download for Linux</a>
     <button id="themeToggle" aria-label="Toggle light mode" style="background:none;border:none;color:var(--color-text-muted);cursor:pointer;font-size:var(--text-lg);padding:var(--space-2);">🌙</button>
   </div>
   <button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" style="display:none;background:none;border:none;color:var(--color-text);cursor:pointer;font-size:var(--text-xl);padding:var(--space-2);">☰</button>
