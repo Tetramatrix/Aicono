@@ -14,7 +14,7 @@
     '<div class="download-modal-overlay" id="downloadModal" hidden>',
     '  <div class="download-modal" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">',
     '    <div class="download-modal-head">',
-    '      <h2 id="downloadModalTitle">Download Aicono</h2>',
+    '      <h2 id="downloadModalTitle">Download for Windows or Linux</h2>',
     '      <button type="button" class="download-modal-close" data-download-close aria-label="Close dialog">&times;</button>',
     '    </div>',
     '    <p class="download-modal-intro">Pick your platform: the current Windows release, the previous build kept for compatibility, or one of the Linux packages.</p>',
@@ -44,7 +44,7 @@
     '        <span class="download-option-desc">Debian, Ubuntu, Linux Mint and other apt based distributions.</span>',
     '      </a>',
     '    </div>',
-    '    <p class="download-modal-foot">The latest release link always points at the current GitHub release, so it never goes stale. The legacy build is served from the repository and will be removed once compatibility support ends. Linux packages also come from the latest release; the release page lists their checksums.</p>',
+    '    <p class="download-modal-foot">Latest links always point at the current GitHub release. The legacy build comes from the repository and will be removed when compatibility support ends; the release page lists the Linux package checksums.</p>',
     '  </div>',
     '</div>'
   ].join('\n');
