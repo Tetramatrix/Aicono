@@ -1,0 +1,132 @@
+/* Aicono download dialog.
+ *
+ * Shared by index.html and support.html so a modal change is made once.
+ * The markup lives in js/downloads-dialog.js, which downloads.js mounts
+ * before it wires the open and close handlers.
+ */
+
+.download-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+}
+.download-modal-overlay[hidden] { display: none; }
+body.modal-open { overflow: hidden; }
+
+.download-modal {
+  width: min(560px, 100%);
+  max-height: calc(100vh - var(--space-8));
+  margin: auto;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+.download-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+.download-modal-head h2 { margin: 0; font-size: var(--text-lg); }
+.download-modal-close {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+.download-modal-close:hover { color: var(--color-text); background: var(--color-surface-2); }
+.download-modal-intro {
+  margin: 0;
+  padding: var(--space-4) var(--space-6) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.download-group-title {
+  margin: 0;
+  padding: var(--space-3) var(--space-6) 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+.download-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6) var(--space-2);
+}
+.download-option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 160ms, background 160ms;
+}
+.download-option:hover { border-color: var(--color-primary); background: var(--color-primary-dim); }
+.download-option-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.download-option-top strong {
+  font-size: var(--text-base);
+  overflow-wrap: anywhere;
+}
+.download-option-cta { color: var(--color-primary); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
+.download-option-desc { color: var(--color-text-muted); font-size: var(--text-sm); }
+.download-option-tag {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-local, var(--color-free));
+  background: var(--color-local-dim, var(--color-free-dim));
+  border-radius: var(--radius-full);
+  padding: 1px 8px;
+}
+.download-modal-foot {
+  margin: 0;
+  padding: var(--space-2) var(--space-6) var(--space-5);
+  color: var(--color-text-faint);
+  font-size: var(--text-xs);
+}
+
+/* Opening buttons that ask the visitor to choose a Linux package. */
+.btn-primary[data-download-focus]::after { content: " ▾"; font-size: 0.9em; }
+
+/* Install commands shown next to the download options. */
+.cmd {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

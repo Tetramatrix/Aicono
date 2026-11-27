@@ -4,8 +4,10 @@
  * https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono.exe
  * so a new release needs no site change. This module reads the latest
  * published release and keeps that link correct even when the asset name
- * carries the version, fills the version pills from VER_Aicono.txt, and
- * drives the two option download dialog.
+ * carries the version, maps the Linux portable, .deb and .rpm roles to the
+ * asset that release actually contains and refreshes the labels marked
+ * data-download-label, fills the version pills from VER_Aicono.txt, and
+ * drives the download dialog.
  *
  * Every link keeps a working fallback: the release page for the latest
  * build, and the repository copy for the legacy build. A rate limit or an
@@ -22,24 +24,26 @@
 
   var REPO = 'Tetramatrix/Aicono';
   var API_URL = 'https://api.github.com/repos/' + REPO + '/releases/latest';
-  var RELEASE_PAGE = 'https://github.com/' + REPO + '/releases/latest';
   var CACHE_KEY = 'aicono:latest-release:v1';
   var CACHE_TTL_MS = 15 * 60 * 1000;
 
-  function isExe(name) {
-    return typeof name === 'string' && name.toLowerCase().endsWith('.exe');
-  }
+  var ROLE_TESTS = {
+    windows: /\.exe$/i,
+    'linux-portable': /^aicono$/i,
+    'linux-deb': /\.deb$/i,
+    'linux-rpm': /\.rpm$/i
+  };
 
-  function pickAsset(assets) {
-    if (!assets || typeof assets.length !== 'number') return null;
-    var fallback = null;
+  function pickAsset(assets, role) {
+    var test = ROLE_TESTS[role || 'windows'];
+    if (!test || !assets || typeof assets.length !== 'number') return null;
     for (var i = 0; i < assets.length; i++) {
-      var asset = assets[i] || {};
-      if (!isExe(asset.name)) continue;
-      if (String(asset.name).toLowerCase() === 'aicono.exe') return asset;
-      if (!fallback) fallback = asset;
+      var asset = assets[i];
+      if (asset && typeof asset.name === 'string' && test.test(asset.name)) {
+        return asset;
+      }
     }
-    return fallback;
+    return null;
   }
 
   function trimRelease(release) {
@@ -49,15 +53,10 @@
       var asset = source[i] || {};
       assets.push({
         name: asset.name || '',
-        browser_download_url: asset.browser_download_url || '',
-        size: asset.size || 0
+        browser_download_url: asset.browser_download_url || ''
       });
     }
-    return {
-      tag_name: release && release.tag_name ? release.tag_name : '',
-      html_url: release && release.html_url ? release.html_url : '',
-      assets: assets
-    };
+    return { assets: assets };
   }
 
   function readCache() {
@@ -105,26 +104,20 @@
     });
   }
 
-  function latestUrl(release) {
-    var asset = pickAsset(release && release.assets);
-    if (asset && asset.browser_download_url) return { url: asset.browser_download_url, name: asset.name || '' };
-    return {
-      url: (release && release.html_url) || RELEASE_PAGE,
-      name: ''
-    };
-  }
-
   function updateLinks(release) {
-    if (!release) return;
-    var target = latestUrl(release);
-    var links = document.querySelectorAll('a[data-download="windows"]');
+    if (!release || !release.assets) return;
+    var links = document.querySelectorAll('a[data-download]');
     for (var i = 0; i < links.length; i++) {
-      links[i].setAttribute(
-        'href', target.url
-      );
-      if (target.name && !links[i].getAttribute('title')) {
-        links[i].setAttribute('title', target.name);
+      var role = links[i].getAttribute('data-download');
+      if (!role || role === 'legacy') continue;
+      var asset = pickAsset(release.assets, role);
+      if (!asset || !asset.browser_download_url) continue;
+      links[i].setAttribute('href', asset.browser_download_url);
+      if (!links[i].getAttribute('title')) {
+        links[i].setAttribute('title', asset.name);
       }
+      var label = links[i].querySelector('[data-download-label]');
+      if (label && asset.name) label.textContent = asset.name;
     }
   }
 
@@ -152,11 +145,16 @@
     var lastFocus = null;
     function openModal(event) {
       event.preventDefault();
-      lastFocus = event.currentTarget;
+      var opener = event.currentTarget;
+      var groupName = opener.getAttribute('data-download-focus');
+      lastFocus = opener;
       modal.hidden = false;
       document.body.classList.add('modal-open');
-      var closeBtn = modal.querySelector('[data-download-close]');
-      if (closeBtn) closeBtn.focus();
+      var target = groupName
+        ? modal.querySelector('[data-download-group="' + groupName + '"] a[data-download]')
+        : null;
+      var focusTarget = target || modal.querySelector('[data-download-close]');
+      if (focusTarget) focusTarget.focus();
     }
     function closeModal() {
       modal.hidden = true;
@@ -179,6 +177,9 @@
   function init() {
     if (typeof document === 'undefined') return;
     var start = function () {
+      if (typeof window !== "undefined" && window.AiconoDownloadDialog) {
+        window.AiconoDownloadDialog.mount();
+      }
       loadVersionPills();
       initModal();
       fetchLatest().then(updateLinks);
@@ -193,7 +194,6 @@
   return {
     pickAsset: pickAsset,
     trimRelease: trimRelease,
-    latestUrl: latestUrl,
     init: init
   };
 });

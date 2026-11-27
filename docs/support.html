@@ -419,103 +419,9 @@ footer {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--color-bg); }
 ::-webkit-scrollbar-thumb { background: var(--color-surface-3); border-radius: 3px; }
-/* DOWNLOAD CHOOSER */
-.download-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-4);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(3px);
-}
-.download-modal-overlay[hidden] { display: none; }
-body.modal-open { overflow: hidden; }
-.download-modal {
-  width: min(560px, 100%);
-  max-height: calc(100vh - var(--space-8));
-  margin: auto;
-  overflow-y: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
-  color: var(--color-text);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
-}
-.download-modal-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-5) var(--space-6);
-  border-bottom: 1px solid var(--color-border);
-}
-.download-modal-head h2 { margin: 0; font-size: var(--text-lg); }
-.download-modal-close {
-  background: none;
-  border: none;
-  color: var(--color-text-muted);
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-}
-.download-modal-close:hover { color: var(--color-text); background: var(--color-surface-2); }
-.download-modal-intro {
-  margin: 0;
-  padding: var(--space-4) var(--space-6) 0;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-.download-options {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-6) var(--space-2);
-}
-.download-option {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-2);
-  color: var(--color-text);
-  text-decoration: none;
-  transition: border-color 160ms, background 160ms;
-}
-.download-option:hover { border-color: var(--color-primary); background: var(--color-primary-dim); }
-.download-option-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-.download-option-top strong { font-size: var(--text-base); }
-.download-option-cta { color: var(--color-primary); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
-.download-option-desc { color: var(--color-text-muted); font-size: var(--text-sm); }
-.download-option-tag {
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--color-free);
-  background: var(--color-free-dim);
-  border-radius: var(--radius-full);
-  padding: 1px 8px;
-}
-.download-modal-foot {
-  margin: 0;
-  padding: var(--space-2) var(--space-6) var(--space-5);
-  color: var(--color-text-faint);
-  font-size: var(--text-xs);
-}
 
 </style>
+<link rel="stylesheet" href="css/downloads.css">
 </head>
 <body>
 
@@ -532,7 +438,7 @@ body.modal-open { overflow: hidden; }
     <a href="index.html#setup">Setup</a>
     <a href="support.html">Support</a>
     <a href="index.html#discover">Discover</a>
-    <a href="https://github.com/Tetramatrix/Aicono/releases/latest" class="btn-primary" data-download-open aria-haspopup="dialog" aria-controls="downloadModal">Download Aicono</a>
+    <a href="https://github.com/Tetramatrix/Aicono/releases/latest" class="btn-primary" data-download-open aria-haspopup="dialog" aria-controls="downloadModal">Download Windows</a>
     <button id="themeToggle" aria-label="Toggle light mode" style="background:none;border:none;color:var(--color-text-muted);cursor:pointer;font-size:var(--text-lg);padding:var(--space-2);">🌙</button>
   </div>
   <button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" style="display:none;background:none;border:none;color:var(--color-text);cursor:pointer;font-size:var(--text-xl);padding:var(--space-2);">☰</button>
@@ -544,6 +450,36 @@ body.modal-open { overflow: hidden; }
   <p class="hero-sub">
     Join the community, share feedback, or help keep the project alive with a donation.
   </p>
+</section>
+
+<!-- INSTALL -->
+<section class="section" id="install">
+  <div class="section-header">
+    <h2>Install <em>Aicono.</em></h2>
+    <p>Run the Windows executable as it is, or pick the Linux build that matches your distribution.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Windows</h3>
+      <p>Download Aicono.exe and run it from any folder, even a USB drive. No installer, no registry changes.</p>
+    </div>
+    <div class="card">
+      <h3>Debian, Ubuntu and Linux Mint</h3>
+      <p>Install the package with dpkg:</p>
+      <pre class="cmd">sudo dpkg -i Aicono_*_amd64.deb</pre>
+    </div>
+    <div class="card">
+      <h3>Fedora, openSUSE and RHEL</h3>
+      <p>Install the package with rpm:</p>
+      <pre class="cmd">sudo rpm -i Aicono-*.x86_64.rpm</pre>
+    </div>
+    <div class="card">
+      <h3>Portable Linux build</h3>
+      <p>Make the binary executable, then run it from any folder:</p>
+      <pre class="cmd">chmod +x Aicono
+./Aicono</pre>
+    </div>
+  </div>
 </section>
 
 <!-- COMMUNITY -->
@@ -641,27 +577,6 @@ body.modal-open { overflow: hidden; }
   </div>
 </section>
 
-<!-- DOWNLOAD CHOOSER -->
-<div class="download-modal-overlay" id="downloadModal" hidden>
-  <div class="download-modal" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
-    <div class="download-modal-head">
-      <h2 id="downloadModalTitle">Download Aicono</h2>
-      <button type="button" class="download-modal-close" data-download-close aria-label="Close dialog">&times;</button>
-    </div>
-    <p class="download-modal-intro">Choose the current release, or the previous build kept for compatibility.</p>
-    <div class="download-options">
-      <a class="download-option" href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono.exe" data-download="windows">
-        <span class="download-option-top"><strong>Latest release</strong><span class="download-option-cta">Download &rarr;</span></span>
-        <span class="download-option-desc">Always the newest published release, served by GitHub Releases. Windows 11, portable, no installer.</span>
-      </a>
-      <a class="download-option" href="https://github.com/Tetramatrix/Aicono/raw/refs/heads/main/docs/Aicono.exe" data-download="legacy">
-        <span class="download-option-top"><strong>Legacy 1.0.13 <span class="download-option-tag">compatibility</span></strong><span class="download-option-cta">Download &rarr;</span></span>
-        <span class="download-option-desc">The previous build, kept for a limited time for existing setups. Windows 11, portable, the same file the site offered before.</span>
-      </a>
-    </div>
-    <p class="download-modal-foot">The latest release link always points at the current GitHub release, so it never goes stale. The legacy build is served from the repository and will be removed once compatibility support ends.</p>
-  </div>
-</div>
 
 <!-- FOOTER -->
 <footer>
@@ -699,6 +614,7 @@ body.modal-open { overflow: hidden; }
 })();
 </script>
 
+<script src="js/downloads-dialog.js"></script>
 <script src="js/downloads.js"></script>
 
 </body>
