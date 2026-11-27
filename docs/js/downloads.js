@@ -109,7 +109,7 @@
     var links = document.querySelectorAll('a[data-download]');
     for (var i = 0; i < links.length; i++) {
       var role = links[i].getAttribute('data-download');
-      if (!role || role === 'legacy') continue;
+      if (!role) continue;
       var asset = pickAsset(release.assets, role);
       if (!asset || !asset.browser_download_url) continue;
       links[i].setAttribute('href', asset.browser_download_url);
@@ -155,11 +155,12 @@
     }
 
     function openModal(event) {
-      event.preventDefault();
       var opener = event.currentTarget;
       var platform = opener.getAttribute('data-download-open') || 'windows';
       var modal = document.getElementById(MODALS[platform] || MODALS.windows);
+      /* No dialog means no interception: the link must still download. */
       if (!modal) return;
+      event.preventDefault();
       lastFocus = opener;
       modal.hidden = false;
       document.body.classList.add('modal-open');

@@ -58,15 +58,6 @@ body.modal-open { overflow: hidden; }
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
-.download-group-title {
-  margin: 0;
-  padding: var(--space-3) var(--space-6) 0;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-faint);
-}
 .download-options {
   display: flex;
   flex-direction: column;
@@ -112,9 +103,6 @@ body.modal-open { overflow: hidden; }
   color: var(--color-text-faint);
   font-size: var(--text-xs);
 }
-
-/* Opening buttons that ask the visitor to choose a Linux package. */
-.btn-primary[data-download-open="linux"]::after { content: " ▾"; font-size: 0.9em; }
 
 /* Install commands shown next to the download options. */
 .cmd {
