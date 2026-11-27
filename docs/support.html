@@ -115,9 +115,8 @@ nav {
   text-decoration: none;
 }
 .nav-links { display: flex; align-items: center; gap: var(--space-3); }
-/* --space-3 rather than --space-4: each gap saved keeps both download pills inside a 1024px bar. */
-/* Nav items keep their own width, so a tight bar never breaks a pill label in two. */
-.nav-links > * { flex: 0 0 auto; white-space: nowrap; }
+/* Tight gaps and pill padding keep both download pills inside a 1024px bar. */
+.nav-links > * { flex: none; }
 .nav-links a {
   color: var(--color-text-muted); text-decoration: none;
   font-size: var(--text-sm); transition: color 160ms ease;
@@ -125,9 +124,8 @@ nav {
 .nav-links a:hover { color: var(--color-text); }
 .nav-links .btn-primary {
   color: #0a1a17;
+  padding: var(--space-2) var(--space-3);
 }
-/* Nav pills carry short platform labels so the bar fits a laptop window. */
-.nav-links .btn-primary.nav-download { padding: var(--space-2) var(--space-3); }
 .btn-primary {
   background: var(--color-primary);
   color: #0a1a17;
@@ -417,7 +415,6 @@ footer {
     border-bottom: 1px solid var(--color-border);
     flex-direction: column;
     padding: var(--space-4);
-    gap: var(--space-3);
     z-index: 40;
   }
   .nav-links.open { display: flex; }
@@ -449,8 +446,8 @@ footer {
     <a href="index.html#setup">Setup</a>
     <a href="support.html">Support</a>
     <a href="index.html#discover">Discover</a>
-    <a href="https://github.com/Tetramatrix/Aicono/releases/latest" class="btn-primary nav-download" data-download-open aria-haspopup="dialog" aria-controls="downloadModal" aria-label="Download Aicono for Windows">Windows</a>
-    <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary nav-download" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal" aria-label="Download Aicono for Linux">Linux</a>
+    <a href="https://github.com/Tetramatrix/Aicono/releases/latest" class="btn-primary" data-download-open aria-haspopup="dialog" aria-controls="downloadModal" aria-label="Download Aicono for Windows">Windows</a>
+    <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal" aria-label="Download Aicono for Linux">Linux</a>
     <button id="themeToggle" aria-label="Toggle light mode" style="background:none;border:none;color:var(--color-text-muted);cursor:pointer;font-size:var(--text-lg);padding:var(--space-2);">🌙</button>
   </div>
   <button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" style="display:none;background:none;border:none;color:var(--color-text);cursor:pointer;font-size:var(--text-xl);padding:var(--space-2);">☰</button>

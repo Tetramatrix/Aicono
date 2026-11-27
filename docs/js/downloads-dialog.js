@@ -14,7 +14,7 @@
     '<div class="download-modal-overlay" id="downloadModal" hidden>',
     '  <div class="download-modal" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">',
     '    <div class="download-modal-head">',
-    '      <h2 id="downloadModalTitle">Download for Windows or Linux</h2>',
+    '      <h2 id="downloadModalTitle">Download Windows or Linux</h2>',
     '      <button type="button" class="download-modal-close" data-download-close aria-label="Close dialog">&times;</button>',
     '    </div>',
     '    <p class="download-modal-intro">Pick your platform: the current Windows release, the previous build kept for compatibility, or one of the Linux packages.</p>',

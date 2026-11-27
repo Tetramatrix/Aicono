@@ -265,9 +265,8 @@ nav.scrolled {
   text-decoration: none;
 }
 .nav-links { display: flex; align-items: center; gap: var(--space-3); }
-/* --space-3 rather than --space-4: each gap saved keeps both download pills inside a 1024px bar. */
-/* Nav items keep their own width, so a tight bar never breaks a pill label in two. */
-.nav-links > * { flex: 0 0 auto; white-space: nowrap; }
+/* Tight gaps and pill padding keep both download pills inside a 1024px bar. */
+.nav-links > * { flex: none; }
 .nav-links a {
   color: var(--color-text-muted); text-decoration: none;
   font-size: var(--text-sm); transition: color 160ms ease;
@@ -276,9 +275,8 @@ nav.scrolled {
 .nav-links a.active { color: var(--color-text); font-weight: 500; }
 .nav-links .btn-primary {
   color: #0a1a17;
+  padding: var(--space-2) var(--space-3);
 }
-/* Nav pills carry short platform labels so the bar fits a laptop window. */
-.nav-links .btn-primary.nav-download { padding: var(--space-2) var(--space-3); }
 .btn-primary {
   background: var(--color-primary);
   color: #0a1a17;
@@ -1505,7 +1503,6 @@ footer {
     border-bottom: 1px solid var(--color-border);
     flex-direction: column;
     padding: var(--space-4);
-    gap: var(--space-3);
     z-index: 40;
   }
   .nav-links.open { display: flex; }
@@ -1765,8 +1762,8 @@ footer {
     <a href="#setup">Setup</a>
     <a href="support.html">Support</a>
     <a href="#discover">Discover</a>
-    <a href="https://github.com/Tetramatrix/Aicono/releases/latest" class="btn-primary nav-download" data-download-open aria-haspopup="dialog" aria-controls="downloadModal" aria-label="Download Aicono for Windows">Windows</a>
-    <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary nav-download" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal" aria-label="Download Aicono for Linux">Linux</a>
+    <a href="https://github.com/Tetramatrix/Aicono/releases/latest" class="btn-primary" data-download-open aria-haspopup="dialog" aria-controls="downloadModal" aria-label="Download Aicono for Windows">Windows</a>
+    <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal" aria-label="Download Aicono for Linux">Linux</a>
     <button id="themeToggle" aria-label="Toggle light mode" style="background:none;border:none;color:var(--color-text-muted);cursor:pointer;font-size:var(--text-lg);padding:var(--space-2);">🌙</button>
   </div>
   <button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" style="display:none;background:none;border:none;color:var(--color-text);cursor:pointer;font-size:var(--text-xl);padding:var(--space-2);">☰</button>
@@ -1787,7 +1784,7 @@ footer {
   </p>
   <div class="hero-actions">
     <a href="https://github.com/Tetramatrix/Aicono/releases/latest" class="btn-primary" data-download-open aria-haspopup="dialog" aria-controls="downloadModal">Download Windows</a>
-    <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal">Download for Linux</a>
+    <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal">Download Linux</a>
     <a href="https://apps.microsoft.com/detail/9N5FS0JJCZQV" target="_blank" rel="noopener noreferrer" class="btn-store" aria-label="Get Aicono from Microsoft Store">
       <img src="ms-store.svg" alt="Get it from Microsoft" loading="lazy" width="180" height="40">
     </a>
@@ -2013,7 +2010,7 @@ footer {
 <section class="section" id="overview">
   <div class="section-header">
     <h2>Your desktop. <em>Organized.</em></h2>
-    <p>Aicono is a Windows application that uses AI to classify desktop icons into categories, group them and arrange them neatly.</p>
+    <p>Aicono is a Windows and Linux application that uses AI to classify desktop icons into categories, group them and arrange them neatly.</p>
   </div>
   <div class="overview-grid">
     <div class="overview-text">
@@ -2172,7 +2169,7 @@ footer {
     <p style="color:var(--color-text-muted);margin-bottom:var(--space-6);max-width:560px;margin-left:auto;margin-right:auto;">Download the portable executable and run it from anywhere. No installation, no account, no cloud sync unless you choose it.</p>
     <div class="cta-actions">
       <a href="https://github.com/Tetramatrix/Aicono/releases/latest" class="btn-primary" data-download-open aria-haspopup="dialog" aria-controls="downloadModal">Download Windows</a>
-      <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal">Download for Linux</a>
+      <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal">Download Linux</a>
       <a href="https://apps.microsoft.com/detail/9N5FS0JJCZQV" target="_blank" rel="noopener noreferrer" class="btn-store" aria-label="Get Aicono from Microsoft Store">
         <img src="ms-store.svg" alt="Get it from Microsoft" loading="lazy" width="180" height="40">
       </a>
@@ -2264,7 +2261,7 @@ footer {
   <div class="cta-section" style="padding: var(--space-12) 0 0; max-width: none;">
     <div class="cta-actions">
       <a href="https://github.com/Tetramatrix/Aicono/releases/latest" class="btn-primary" data-download-open aria-haspopup="dialog" aria-controls="downloadModal">Download Windows</a>
-      <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal">Download for Linux</a>
+      <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal">Download Linux</a>
       <a href="https://apps.microsoft.com/detail/9N5FS0JJCZQV" target="_blank" rel="noopener noreferrer" class="btn-store" aria-label="Get Aicono from Microsoft Store">
         <img src="ms-store.svg" alt="Get it from Microsoft" loading="lazy" width="180" height="40">
       </a>
@@ -2535,7 +2532,7 @@ footer {
   <p>Download Aicono and get instant access to AI-powered desktop organization. Free, open, and built for productivity.</p>
   <div class="cta-actions">
     <a href="https://github.com/Tetramatrix/Aicono/releases/latest" class="btn-primary" data-download-open aria-haspopup="dialog" aria-controls="downloadModal">Download Windows</a>
-    <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal">Download for Linux</a>
+    <a href="https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono" class="btn-primary" data-download-open data-download="linux-portable" data-download-focus="linux" aria-haspopup="dialog" aria-controls="downloadModal">Download Linux</a>
     <a href="https://apps.microsoft.com/detail/9N5FS0JJCZQV" target="_blank" rel="noopener noreferrer" class="btn-store" aria-label="Get Aicono from Microsoft Store">
       <img src="ms-store.svg" alt="Get it from Microsoft" loading="lazy" width="180" height="40">
     </a>
