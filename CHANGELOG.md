@@ -1,5 +1,26 @@
 # Changelog
 
+📅 29.11.26 - Version 1.1.2
+
+🆕 New Features
+🆕 Live Windows As A Source: Open windows is now a source beside the desktop and the archives. It reads the visible windows into cards, classifies and groups them on the canvas, and writes the finished arrangement back to the real windows. A card can bring its window to the front or close it, the layout controls work on the window board, and a saved windows session reopens from history. The board keeps its own cache entry, so a window drag cannot merge folder icons into it.
+🆕 A Windows Map In The Tray: the tray menu can open a small map of the saved live windows board. The map stays above other windows, keeps the whole board in view when its window is resized, and a double click on a card brings that real window to the front. Drag the background to move the map, press Escape or use the close button to dismiss it, hide it to the tray and hover the tray icon to bring it back, or minimize it to the taskbar.
+🆕 Desktop Boards On Linux: desktop icon management now goes through one platform seam instead of calling the Windows API directly. GNOME with Desktop Icons NG and XFCE can read and write the desktop, and a host without a supported backend reports read-only with the reason instead of opening an empty board. Apply uses the same capability report, so it is disabled with that reason rather than failing after the click.
+🆕 Download Managed Models: the Model Manager can now fetch a managed catalog model without activating it. The row menu offers Download, Retry download and Cancel download, the name cell shows percent, transferred size and speed while the fetch runs, and Delete is disabled when the row has no file. A reload during a fetch picks the row up again.
+
+🔄 Improvements \& Changes
+🔄 The Canvas Fits Live Window Cards: snap cells are sized from the largest live card, group frames are fitted around their members, and the desktop backdrop stays on the real work area instead of the larger snap grid. A frame that already contains its cards keeps its size.
+🔄 The Map Follows The Canvas: when the canvas saves a change to the windows board, the map repaints from the new board, including after a card drag, a group move, a group rename or a color change. It does not poll in the background, and saving a desktop or another source board leaves the map untouched.
+
+🐛 Bug Fixes
+🐛 Classification No Longer Grows The Taxonomy: the consolidation prompt no longer tells a small model to return twelve findings unchanged, so it cannot append short aliases and open review with more categories than discovery found. The coverage guard and its retry stay in place.
+🐛 The Configured Batch Size Reaches Both Phases: fixed taxonomy sorting now reads the folder key as well as the files key, and a small collection runs discovery and execution as two separate steps, so the configured size is used instead of a silent fifteen.
+
+🔒 Security \& Stability
+🔒 A Window Action Checks Its Handle: focusing or closing a card requires the captured window key and handle, and an elevated window cannot be closed from the canvas, so a stale card does not act on the wrong window.
+🔒 Apply Refuses Unsupported Hosts Cleanly: an unsupported desktop reports read-only before the click, and the apply route returns the backend's own reason instead of writing to a host that cannot place icons.
+🔒 The Map Only Reads The Board: opening the map reads the saved windows board without a rescan or a capture, so it cannot rewrite the layout that Apply or the canvas depends on.
+
 📅 28.11.26 - Version 1.1.1
 
 🆕 New Features
