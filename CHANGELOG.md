@@ -1,5 +1,35 @@
 # Changelog
 
+📅 28.11.26 - Version 1.1.1
+
+🆕 New Features
+🆕 Grouping Can Start The Managed Server It Needs: when a grouping run reports that the managed model server is stopped, the notice now offers a button to start it, so the run can be retried without leaving the canvas.
+
+🔄 Improvements \& Changes
+🔄 An Empty Desktop Board Says So: opening the desktop workspace before a board has loaded no longer leaves a blank canvas with live controls. The tab now says that nothing is loaded yet, offers the desktop source in the Open menu, hides Organize until a board is there, and offers a retry when a load does not start.
+🔄 A Desktop Run Reports The Items It Just Saved: a finished run now reads the saved desktop board and counts it, so the result reports the items it placed instead of zero.
+🔄 Cards A Build Hides Are No Longer Requested: health cards that Aicono does not display, and the embedding pane it does not offer, no longer fetch their data in the background. Each request now follows what is on screen, so a card that is not there costs nothing.
+🔄 A Late Build Identity Still Gates The Cards: if the build identity becomes known after the health dashboard opened, the reload follows it, so hidden cards stay unrequested instead of being fetched by the next refresh.
+🔄 Grouping Runs Report Their Progress: long grouping runs now show batch counts up to ten, report how far they have got and reserve room for the answer, so a run that takes minutes looks alive instead of stuck and long reasoning no longer leaves the categories empty.
+🔄 Grouping Takes Its Share Of The Rate Limit: grouping used to skip the background budget and could hold every provider slot while a chat or canvas call waited. Runs are now paced behind a reserved slot, so the rest of the app stays responsive while a long run is going.
+🔄 Grouping Failures Name The Stage That Failed: when a managed request cannot be sent, the notice now says what was sent and names the stage that failed, so the guidance points at the step that actually stopped.
+🔄 Every Reasoning Off Spelling Works: the setting now accepts all the ways it can be written, so a turn no longer ignores it because of a spelling difference.
+🔄 Desktop Group Frames Keep Their Distance: frames on the desktop board are now packed inside the work area with space between them, so a nearly full board no longer draws frames over each other.
+🔄 Applying A Layout Matches What You See: positions are scaled to the display size, names that cannot be told apart are skipped instead of guessed, and a desktop folder that cannot be read is reported as a partial board with a warning instead of failing quietly.
+🔄 Listing A Folder Reads Its Files: asking to list the files in a folder now calls the folder listing even when the request also reads like a document question.
+🔄 The Version You See Is The Version You Installed: the window now takes its version from the running program, so the app no longer shows the version of whatever was built last.
+🔄 Your History Stays In Your Own Folder: settings, memory and audit history are kept per brand, and a history written before that split is carried over once, so Aicono no longer shares a folder with another edition.
+🔄 Grouping Keeps What It Learned About A Model: a capability re-probe no longer forgets how many completion tokens a model needed, so the same shortfall is not paid for again on the next run.
+
+🐛 Bug Fixes
+🐛 A Fixed Category List Keeps Event Text Whole: a fixed list of categories no longer splits event text on semicolons, commas or pipes, so labels stay as they were written and a batch of ordinary event messages is no longer retried one item at a time.
+🐛 Categories Are Bounded Wherever They Arrive: a model asked to group may only return a usable list, so a small model can no longer push hundreds of categories into review, and a review dialog cannot send more than the limit either.
+🐛 A Stopped Model Server Is Found Once: the install layout is checked without waiting on the server, and a server release that is not recognized is recorded so it cannot start the same download again and again.
+
+🔒 Security \& Stability
+🔒 Grouping Errors Do Not Expose Server Details: a saved grouping error now rewrites relative request addresses to host and port and strips secrets, so a stored error cannot carry a server address or a credential.
+🔒 A Package Only Carries The Edition It Was Built For: a full build now records what it produced and only that record is packaged, and a request to fetch a build waits for the run of the same edition, so an old program can no longer ship under today's version.
+
 📅 November 26, 2026 — Version 1.1.0 - Full Rust/Tauri rewrite
 
 * Major: Full Rust and Tauri rewrite of the desktop shell
