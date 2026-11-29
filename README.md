@@ -2,6 +2,8 @@
 
 Aicono organizes what you keep on the desktop and beyond. One classifier reads your sources, groups them with AI, and lays those groups out as boards you can review, rename and reopen. The desktop stays the default: select a working area, let the classifier assign categories and arrange the icons into a neat, overlap-free layout with a live visual preview, then fine-tune every group in the WYSIWYG canvas editor. It runs portable with sane defaults out of the box.
 
+On Windows, open windows can be a source too: reads every visible top-level window into a card, classifies it and groups it on a canvas, then applies the tidy layout back to the real windows. A small always on top Window Overview in the system tray shows the saved board; double click any window in it to bring that real window to the front.
+
 ## Key features
 
 - Zero AI knowledge required: download, extract, run; default settings deliver classification, grouping and layout on Windows 10/11 64-bit.
@@ -13,11 +15,26 @@ Aicono organizes what you keep on the desktop and beyond. One classifier reads y
 - WYSIWYG layout editor: select the desktop region, preview placement, and adjust grid size with a visual editor.
 - Smart layout engine: place icons neatly without overlaps and respects a user-defined working area.
 - Native Rust and Tauri shell: the interface is a native desktop application with real windows, a system tray and native menus. It starts faster and keeps a smaller memory footprint than the previous shell, and still ships as one portable executable.
-- One classifier, every source: classify and group desktop icons and folders, local and remote Git repositories, standard and platform logs (Windows 11 System and Application, journald on Linux, macOS unified log), Polymarket public markets, and music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm.
+- One classifier, every source: classify and group desktop icons and folders, local and remote Git repositories, standard and platform logs (Windows 11 System and Application, journald on Linux, macOS unified log), Polymarket public markets, music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, and open live windows (Windows only).
+- Open windows live source (Windows only): reads every visible top-level window into a card, classifies it and groups it on a canvas just like your desktop, can recapture positions, update grouping, rename groups, move groups, and apply the layout back to the real windows.
+- Window Overview mini map (Windows only): a small always on top tray window shows the saved windows board fit scaled with groups. Double click any window to bring that real window to the front. Drag groups, rename them, hide to tray, minimize, or dismiss. The Window Overview never captures itself.
 - A board per source: every source becomes its own board on the canvas, so you can review the categories, rename or drop groups, and reopen the board later without mixing layouts.
 - Ask in plain language: question a Git history, a log stream, a market snapshot or a listening archive and get answers from the data itself, with no account to connect.
 - Portable by design: no installation, no registry writes, and no system files touched, keeping the footprint minimal.
 - Visual fine-tuning: drag & drop icons between groups to reclassify them visually, resize and reposition groups directly on the canvas, and rename groups with real-time preview.
+
+## Screenshots
+
+![Aicono before and after: cluttered desktop vs organized board](docs/desktop_clutter.png)
+![Aicono classification board grouping desktop icons into categories](docs/desktop.png)
+![Aicono reading live open windows into classified and grouped cards on the canvas](docs/aicono_windows.png)
+![Aicono Window Overview mini map of grouped live windows, always on top](docs/windows_overview.png)
+![Aicono classification board grouping log events into categories](docs/aicono_logs.png)
+![Aicono classification board grouping Windows log files into categories](docs/windows_log.png)
+![Aicono classifying and grouping music history archives into categories](docs/music_archives.png)
+![Aicono reading remote Git history into classified and grouped cards](docs/remote_git_log.png)
+![Aicono category review and taxonomy before grouping](docs/review_taxonomy.png)
+![Aicono reading Polymarket public markets into a grouped board with odds, correlation and expiry](docs/polymarket_trends.png)
 
 ## Quick start
 
@@ -59,14 +76,15 @@ Note: Larger models can provide better classification and grouping, but require 
 
 ## 🌐 Installation & Setup
 
-🌐 Website: http://tetramatrix.github.io/Aicono
+🌐 Website: https://tetramatrix.github.io/Aicono
 
 ## 📥 Downloads
 
-- 🆕 Latest version: Aicono.exe v1.1.0
-- 🔢 MD5 Checksum (.exe): 3132a4eb39f3dbd9140adc17386a3b3b
-- 📥 Download: http://tetramatrix.github.io/Aicono
-- ⬇️ Direct download: https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono.exe
+- 🆕 Latest version: Aicono.exe v1.1.2
+- 🔢 MD5 Checksum (.exe): `docs/Aicono.exe.md5`, currently `3132a4eb39f3dbd9140adc17386a3b3b  Aicono.exe`, verify against the current artifact
+- 📥 Download: https://tetramatrix.github.io/Aicono
+- ⬇️ Direct Windows download: https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono.exe
+- ⬇️ Linux portable plus `.deb` plus `.rpm`: https://github.com/Tetramatrix/Aicono/releases/latest
 - 🏪 Microsoft Store: https://apps.microsoft.com/detail/9N5FS0JJCZQV
 
 ## 🎨 Visual Fine-Tuning with WYSIWYG Canvas Editor

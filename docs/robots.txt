@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+Disallow: /index_old.html
+Disallow: /index.html.bak
+Disallow: /index.html.bak*
+Disallow: /*.bak
+Disallow: /main_old.css
+Disallow: /README.txt.bak
+Disallow: /docs/README.txt.bak
+
+Sitemap: https://tetramatrix.github.io/Aicono/sitemap.xml

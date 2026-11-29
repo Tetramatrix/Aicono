@@ -1,0 +1,18 @@
+{
+  "name": "Aicono",
+  "short_name": "Aicono",
+  "description": "Aicono uses AI to classify and group desktop icons, folders, Git repositories, system logs, music archives, Polymarket markets and live open windows into boards. Free, portable, Rust and Tauri.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e0f11",
+  "theme_color": "#0e0f11",
+  "lang": "en",
+  "icons": [
+    { "src": "logo-3.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "Aicono.ico", "sizes": "any", "type": "image/x-icon" },
+    { "src": "apple-touch-icon.png", "sizes": "1024x1024", "type": "image/png" },
+    { "src": "og-image.png", "sizes": "1200x630", "type": "image/png", "purpose": "any" }
+  ]
+}

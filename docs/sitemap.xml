@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://tetramatrix.github.io/Aicono/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/og-image.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/desktop_clutter.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/desktop_clean2.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/desktop.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/windows_log.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/aicono_logs.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/aicono_windows.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/windows_overview.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/music_archives.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/remote_git_log.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/review_taxonomy.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/polymarket_trends.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tetramatrix.github.io/Aicono/support.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>
