@@ -1,5 +1,7 @@
 # Aicono - AI intelligent desktop icon autopilot
 
+![Aicono: an AI grouped desktop board beside the Open windows board](docs/og-card.png)
+
 Aicono organizes what you keep on the desktop and beyond. One classifier reads your sources, groups them with AI, and lays those groups out as boards you can review, rename and reopen. The desktop stays the default: select a working area, let the classifier assign categories and arrange the icons into a neat, overlap-free layout with a live visual preview, then fine-tune every group in the WYSIWYG canvas editor. It runs portable with sane defaults out of the box.
 
 On Windows, Open windows can be a source too: reads visible top-level windows into cards, classifies and groups them on a canvas, then applies the tidy layout back to the real windows. A small always on top Window Overview in the system tray shows the saved board; double click any window in it to bring that real window to the front.
