@@ -1,0 +1,3 @@
+# Python bytecode (the og-image generator can be imported as a module)
+__pycache__/
+*.py[cod]
