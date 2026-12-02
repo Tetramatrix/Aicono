@@ -1,5 +1,7 @@
 # Changelog
 
+Download and overview: https://tetramatrix.github.io/Aicono/
+
 📅 29.11.26 - Version 1.1.2
 
 🆕 New Features
@@ -66,6 +68,7 @@
 * Major: One classifier for every source, and every source opens as its own board that can be reviewed, renamed and reopened
 * Major: New sources beyond the desktop
 
+  * Local folders, opened as their own board and classified by the files they contain
   * Local and remote Git repositories, classified by the area of work the commits describe
   * Standard log files plus platform logs: Windows 11 System and Application, journald on Linux, macOS unified log
   * Polymarket public markets, saved as timestamped snapshots with no wallet, sign in or API key
