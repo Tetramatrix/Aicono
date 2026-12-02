@@ -58,13 +58,14 @@ def image_sources(text):
 
 def check(docs):
     errors = []
-    heads = {}
+    heads, texts = {}, {}
     for page in PAGES:
         path = docs / page
         if not path.is_file():
             errors.append(f"{page}: missing")
             continue
-        heads[page] = head_tags(path.read_text(encoding="utf-8"))
+        texts[page] = path.read_text(encoding="utf-8")
+        heads[page] = head_tags(texts[page])
 
     for page, tags in heads.items():
         for tag in IMAGE_URL_TAGS:
@@ -141,9 +142,28 @@ def check(docs):
             if declared[0] != declared[1]:
                 errors.append(f"manifest icon {src.name}: {declared[0]}x{declared[1]} is not square")
 
+    for page, text in texts.items():
+        for tag in re.findall(r"<link\b[^>]*>", text):
+            rel = re.search(r'rel="([^"]+)"', tag)
+            href = re.search(r'href="([^"]+)"', tag)
+            sizes = re.search(r'sizes="(\d+)x(\d+)"', tag)
+            if not (rel and href and sizes) or rel.group(1) not in ("icon", "apple-touch-icon"):
+                continue
+            if href.group(1).startswith(("http://", "https://")):
+                continue
+            target = docs / href.group(1).split("?")[0]
+            if not target.is_file():
+                errors.append(f"{page}: {rel.group(1)} points at a missing file: {href.group(1)}")
+                continue
+            declared = (int(sizes.group(1)), int(sizes.group(2)))
+            actual = Image.open(target).size
+            if actual != declared:
+                errors.append(
+                    f"{page}: {rel.group(1)} {target.name} declares {declared[0]}x{declared[1]}, file is {actual[0]}x{actual[1]}"
+                )
+
     sitemap_path = docs / "sitemap.xml"
-    page_text = (docs / PAGES[0]).read_text(encoding="utf-8") if (docs / PAGES[0]).is_file() else ""
-    shown = image_sources(page_text)
+    shown = image_sources(texts.get(PAGES[0], ""))
     if not sitemap_path.is_file():
         errors.append("sitemap.xml: missing")
     else:
