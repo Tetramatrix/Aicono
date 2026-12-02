@@ -7,8 +7,11 @@ it refuses to write anything unless a font and the source screenshot are
 present, and it re-opens its own output and asserts that real light text pixels
 landed on the canvas.
 
+It lives outside docs/ on purpose: docs/ is the published Pages root, so a
+script kept there would be served as public text.
+
 Usage:
-    python docs/tools/gen_og_image.py [screenshot.png]
+    python tools/gen_og_image.py [screenshot.png]
 
 The screenshot defaults to docs/aicono_windows.png. Paths may be relative to
 docs/ or absolute.
@@ -21,7 +24,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
-DOCS = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[1]
+DOCS = REPO / "docs"
 OUT = DOCS / "og-image.png"
 
 # Palette from docs/index.html CSS custom properties.
