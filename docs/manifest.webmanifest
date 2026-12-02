@@ -13,6 +13,6 @@
     { "src": "logo-3.png", "sizes": "32x32", "type": "image/png" },
     { "src": "Aicono.ico", "sizes": "any", "type": "image/x-icon" },
     { "src": "apple-touch-icon.png", "sizes": "1024x1024", "type": "image/png" },
-    { "src": "og-image.png", "sizes": "1200x630", "type": "image/png", "purpose": "any" }
+    { "src": "og-card.png", "sizes": "1200x630", "type": "image/png", "purpose": "any" }
   ]
 }
