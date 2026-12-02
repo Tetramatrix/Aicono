@@ -1,4 +1,4 @@
-"""Generate the Aicono Open Graph card (docs/og-image.png, 1200x630).
+"""Generate the Aicono Open Graph card (docs/og-card.png, 1200x630).
 
 The card that shipped in ab6dc2e was the chrome of a card with every content
 layer missing: no headline, no wordmark, no screenshot, and no pixel above
@@ -22,7 +22,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 REPO = Path(__file__).resolve().parents[1]
 DOCS = REPO / "docs"
-OUT = DOCS / "og-image.png"
+OUT = DOCS / "og-card.png"
 
 # Palette from docs/index.html CSS custom properties.
 BG = (14, 15, 17)
