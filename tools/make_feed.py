@@ -125,6 +125,10 @@ COPY_FIXES = {
         # "Bugfix: Grid-points" names the canvas grid without saying what broke.
         ("Grid-points.", "Fixed the grid points on the canvas."),
         ("Splash screen freeze.", "Fixed a freeze on the splash screen."),
+        (
+            "Model Manager select and activate model.",
+            "Fixed selecting and activating a model in the Model Manager.",
+        ),
     ],
     "1.0.7": [
         ("Update Llama.cpp b8272.", "Updated the bundled Llama.cpp build."),

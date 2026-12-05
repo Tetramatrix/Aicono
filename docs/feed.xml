@@ -60,7 +60,7 @@
       <link>https://github.com/Tetramatrix/Aicono/releases</link>
       <guid isPermaLink="false">aicono-1.0.8</guid>
       <pubDate>Sat, 14 Mar 2026 00:00:00 +0100</pubDate>
-      <description>AI core completely rewritten, now powered by Pith SDK. Scalable batch processing: handles thousands of items (no single-prompt limits). Smart prompt tiers optimized for 1B, 8B, and 30B models. Breakthrough: Small models (1B, 8B) achieve now accurate grouping &amp; categorization. Externalized Llama.cpp with automatic download &amp; caching. Much smaller binary. Core engine refactored for improved stability. UI buttons rebuilt and refreshed for a cleaner experience. Context Menu rebuilt and cleaned up. Fixed the grid points on the canvas. Model Manager select and activate model. Fixed a freeze on the splash screen.</description>
+      <description>AI core completely rewritten, now powered by Pith SDK. Scalable batch processing: handles thousands of items (no single-prompt limits). Smart prompt tiers optimized for 1B, 8B, and 30B models. Breakthrough: Small models (1B, 8B) achieve now accurate grouping &amp; categorization. Externalized Llama.cpp with automatic download &amp; caching. Much smaller binary. Core engine refactored for improved stability. UI buttons rebuilt and refreshed for a cleaner experience. Context Menu rebuilt and cleaned up. Fixed the grid points on the canvas. Fixed selecting and activating a model in the Model Manager. Fixed a freeze on the splash screen.</description>
     </item>
     <item>
       <title>Aicono 1.0.7</title>
