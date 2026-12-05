@@ -2,6 +2,32 @@
 
 Download and overview: https://tetramatrix.github.io/Aicono/
 
+📅 06.12.26 - Version 1.1.3
+
+🆕 New Features
+🆕 Graph Details On A Click: a node on the 3D graph opens its details in a resizable panel that drags wider, steps with the arrow keys and resets on a double click, with the width remembered per graph. A double click on a selected or member title opens the wider details dialog, and item, member and log titles wrap instead of truncating.
+
+🔄 Improvements \& Changes
+🔄 A Saved Source Board Keeps Your Arrangement: a refresh merges the new read into the layout you made instead of resetting cards and frames, and a board save names its source so one board cannot take over the layout another wrote last.
+🔄 A Source Board Is Never Rewritten As A Folder: the scan, the layout write and Session History share one rule for what a source is, so a board whose saved details are damaged is reported and stays visible instead of being flattened into a folder listing.
+🔄 Session History Opens Faster: the workspace list is read from a saved index instead of walking every workspace on each request.
+🔄 A Job Note Names The Source It Belongs To: a desktop, window or archive run no longer borrows another source's phrase, and every job badge carries its own phase.
+🔄 A Configured Backend Says What It Is: a backend that is set up but returns no model now shows one diagnostics section naming the configured model and the reason discovery read nothing, instead of a fake model row that sent the backend name as a model name.
+🔄 One Row Per Model: a model seen under two providers, or pinned twice, is listed once, and a role bound to a model this install cannot reach is named on the health card.
+🔄 A Build Offers Nothing It Cannot Do: tabs, rail entries and folder tools that need an agent are absent here instead of present and inert.
+
+🐛 Bug Fixes
+🐛 Health Cards Follow The Live Quota Ledger: the quota pause and tip rows froze after their first read and now update.
+🐛 A Model The Provider Does Not Serve Is Held: one refused link was retried on every call of a run; the binding is now held for 15 minutes.
+🐛 Model Discovery Finds The Port The Server Uses: discovery checked a saved port while the server ran on another, so a family of models was missing. It resolves the port first and rewrites the saved endpoints with it.
+🐛 A Configured Managed Model Keeps Its Row: a model the bundled catalog does not list was missing from the Model Manager and now has its own row, shown as unavailable.
+🐛 The Open Menu Icons Render: the source entries no longer show escape codes where the icons belong.
+🐛 A Failed Market Fetch Names The Route And The Block: the notice says which address answered and what blocked it instead of a bare refusal.
+🐛 The Window Map's Apply Button Hides With The Window Controls
+
+🔒 Security \& Stability
+🔒 Circuit Rotation Works On A Tor Browser Install: rotation completes the cookie handshake the control port offers, the control port the app will use is shown, and a fetch is refused with that reason instead of failing silently.
+
 📅 29.11.26 - Version 1.1.2
 
 🆕 New Features
