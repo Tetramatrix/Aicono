@@ -88,10 +88,25 @@ MONTH_NAMES = {
 }
 
 #: version -> phrase pairs stated differently in the feed than in the changelog.
-#: The changelog keeps the history; this build ships no chat, so the brand
-#: facing description names only the canvas call.
+#: The changelog keeps the history; the feed is brand facing copy for a build
+#: that ships no chat and no memory store, so a capability those surfaces own is
+#: left out rather than advertised. A pair whose replacement is empty removes
+#: the sentence, and the description is re-spaced afterwards.
 BRAND_COPY = {
-    "1.1.1": [("while a chat or canvas call waited", "while a canvas call waited")],
+    "1.1.1": [
+        # No chat: the budget claim names only the canvas call.
+        ("while a chat or canvas call waited", "while a canvas call waited"),
+        # No memory store: the per brand folders claim names settings and audit only.
+        ("Settings, memory and audit history", "Settings and audit history"),
+    ],
+    "1.1.0": [
+        # Plain language questions are answered by the chat stack, which this build omits.
+        (
+            "Plain language questions over a Git history, a log stream, a market snapshot or "
+            "a listening archive. ",
+            "",
+        ),
+    ],
 }
 
 BACKSLASH_AMP = chr(92) + "&"
@@ -199,6 +214,7 @@ def read_entries(text):
                     "BRAND_COPY for %s no longer matches the changelog: %r" % (version, old)
                 )
             description = description.replace(old, new)
+        description = re.sub(r"\s{2,}", " ", description).strip()
         entries.append((version, published, description))
     if not entries:
         raise SystemExit("no dated entries found in %s" % CHANGELOG)
