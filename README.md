@@ -21,6 +21,9 @@ On Windows, Open windows is a source beside desktop icons and folders: it reads 
 - Open windows source (Windows only): reads the visible windows into cards, classifies and groups them on a canvas just like your desktop, can recapture positions, update grouping, rename groups, move groups, and apply the arrangement back to the real windows.
 - Window Overview mini map (Windows only): a small always on top tray window shows the saved windows board fit scaled with groups. Use it to navigate a messy desktop: zoom, pan or fit the board, then double click any window to bring that real window to the front. Drag groups, rename them, hide to tray, minimize, or dismiss. The Window Overview never captures itself.
 - A board per source: every source becomes its own board on the canvas, so you can review the categories, rename or drop groups, and reopen the board later without mixing layouts.
+- Source boards keep their arrangement: refreshing a board merges the new read into the layout you made, and Session History reopens, rescans or removes a saved board.
+- 3D graph inspector: click a node to open its details in a resizable panel that remembers its width per graph, or double click for the wider dialog.
+- Model diagnostics: a backend that is set up but returns no model is named with the reason, each model is listed once, and a role bound to a model this install cannot reach is flagged on the health card.
 - Ask in plain language: question a Git history, a log stream, a market snapshot or a listening archive and get answers from the data itself, with no account to connect.
 - Portable by design: no installation, no registry writes, and no system files touched, keeping the footprint minimal.
 - Visual fine-tuning: drag & drop icons between groups to reclassify them visually, resize and reposition groups directly on the canvas, and rename groups with real-time preview.
@@ -82,7 +85,7 @@ Note: Larger models can provide better classification and grouping, but require 
 
 ## 📥 Downloads
 
-- 🆕 Latest version: Aicono.exe v1.1.2
+- 🆕 Latest version: Aicono.exe v1.1.3
 - 🔢 MD5 Checksum (.exe): `docs/Aicono.exe.md5`, currently `3132a4eb39f3dbd9140adc17386a3b3b  Aicono.exe`, verify against the current artifact
 - 📥 Download: https://tetramatrix.github.io/Aicono
 - ⬇️ Direct Windows download: https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono.exe

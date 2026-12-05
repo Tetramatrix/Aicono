@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://tetramatrix.github.io/Aicono/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://tetramatrix.github.io/Aicono/desktop_clutter.png</image:loc></image:image>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://tetramatrix.github.io/Aicono/support.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
