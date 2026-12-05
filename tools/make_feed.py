@@ -10,13 +10,16 @@ guid, an RFC 822 pubDate at midnight +0100, and a prose description).
 Descriptions are composed from each entry's own bullets: the emoji and the
 capitalised title are dropped, the detail sentence is kept and joined in the
 order the changelog lists them. That way the feed cannot claim more than the
-changelog records. Two rules keep the text readable and on brand:
+changelog records. Two things adjust the result:
 
   * a legacy asterisk bullet keeps its sentence but loses a leading category
     word such as "Major:" or "Bugfix:";
-  * BRAND_COPY lists the few phrases the brand facing feed states differently
-    from the changelog, because the changelog entry is history and is not
-    rewritten when a feature does not ship in this build.
+  * COPY_FIXES holds the few phrases the feed states differently from the
+    changelog, and every pair is asserted, so a changelog edit that moves the
+    source phrase stops the generator instead of dropping the correction. Two
+    kinds live there: a capability this brand does not ship (the changelog
+    entry is history and is not rewritten), and a 1.0.x note that was a label
+    rather than a sentence.
 
 Entries without a date line (the 1.0.3 and 1.0.2 blocks at the end) are left
 out: an RSS item needs a pubDate and the changelog does not give one.
@@ -26,7 +29,7 @@ Usage:
     python tools/make_feed.py --check   # exit 1 unless docs/feed.xml matches
 
 The check compares the committed bytes, so a hand edit to the feed is a failure
-until the changelog or BRAND_COPY explains it.
+until the changelog or COPY_FIXES explains it.
 """
 
 import datetime
@@ -87,12 +90,11 @@ MONTH_NAMES = {
     "december": 12,
 }
 
-#: version -> phrase pairs stated differently in the feed than in the changelog.
-#: The changelog keeps the history; the feed is brand facing copy for a build
-#: that ships no chat and no memory store, so a capability those surfaces own is
-#: left out rather than advertised. A pair whose replacement is empty removes
-#: the sentence, and the description is re-spaced afterwards.
-BRAND_COPY = {
+#: version -> phrase pairs the feed states differently from the changelog.
+#: A pair whose replacement is empty removes the sentence, and the description
+#: is re-spaced afterwards. read_entries asserts every pair, so this cannot
+#: drift silently from the changelog.
+COPY_FIXES = {
     "1.1.1": [
         # No chat: the budget claim names only the canvas call.
         ("while a chat or canvas call waited", "while a canvas call waited"),
@@ -130,6 +132,8 @@ BRAND_COPY = {
         # "Bugfix :" on both lines, so these were defects, not new features.
         ("Built-in model organize function.", "Fixed the built-in model's organize run."),
         ("Smaller binary.", "The build is smaller."),
+        # The changelog writes "( bugfixes" with a stray space.
+        ("( bugfixes", "(bugfixes"),
     ],
     "1.0.4-1.0.6": [
         (
@@ -183,9 +187,6 @@ def sentence(text):
     text = text.replace(BACKSLASH_AMP, "&")
     text = text.replace(" " + EM_DASH + " ", ", ").replace(" " + EN_DASH + " ", ", ")
     text = text.replace(EM_DASH, "-").replace(EN_DASH, "-")
-    # Legacy bullets wrote "( bugfixes", which reads as a typo in a feed item.
-    text = re.sub(r"\(\s+", "(", text)
-    text = re.sub(r"\s+\)", ")", text)
     text = text.strip().rstrip(".")
     text = re.sub(r"\s+", " ", text)
     if not text:
@@ -202,8 +203,6 @@ def bullet_text(line):
             if body in SECTIONS:
                 return ""
             head, sep, detail = body.partition(": ")
-            if sep and detail.strip() and head.lower() not in CATEGORY_PREFIXES:
-                return sentence(detail)
             if sep and detail.strip():
                 return sentence(detail)
             return sentence(body)
@@ -241,10 +240,10 @@ def read_entries(text):
         description = " ".join(parts).strip()
         if not description:
             raise SystemExit("entry %s has no bullets to describe it" % version)
-        for old, new in BRAND_COPY.get(version, []):
+        for old, new in COPY_FIXES.get(version, []):
             if old not in description:
                 raise SystemExit(
-                    "BRAND_COPY for %s no longer matches the changelog: %r" % (version, old)
+                    "COPY_FIXES for %s no longer matches the changelog: %r" % (version, old)
                 )
             description = description.replace(old, new)
         description = re.sub(r"\s{2,}", " ", description).strip()
