@@ -119,10 +119,17 @@ BRAND_COPY = {
     "1.0.9": [
         ("Ssl certificate.", "Fixed an SSL certificate problem."),
     ],
-    "1.0.8": [],
+    "1.0.8": [
+        # "Bugfix: Grid-points" names the canvas grid without saying what broke.
+        ("Grid-points.", "Fixed the grid points on the canvas."),
+        ("Splash screen freeze.", "Fixed a freeze on the splash screen."),
+    ],
     "1.0.7": [
         ("Update Llama.cpp b8272.", "Updated the bundled Llama.cpp build."),
         ("Llama.cpp support for AMD GPU.", "Llama.cpp now supports AMD GPUs."),
+        # "Bugfix :" on both lines, so these were defects, not new features.
+        ("Built-in model organize function.", "Fixed the built-in model's organize run."),
+        ("Smaller binary.", "The build is smaller."),
     ],
     "1.0.4-1.0.6": [
         (
