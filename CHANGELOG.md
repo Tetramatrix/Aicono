@@ -11,10 +11,10 @@ Download and overview: https://tetramatrix.github.io/Aicono/
 🔄 A Saved Source Board Keeps Your Arrangement: a refresh merges the new read into the layout you made instead of resetting cards and frames, and a board save names its source so one board cannot take over the layout another wrote last.
 🔄 A Source Board Is Never Rewritten As A Folder: the scan, the layout write and Session History share one rule for what a source is, so a board whose saved details are damaged is reported and stays visible instead of being flattened into a folder listing.
 🔄 Session History Opens Faster: the workspace list is read from a saved index instead of walking every workspace on each request.
-🔄 A Job Note Names The Source It Belongs To: a desktop, window or archive run no longer borrows another source's phrase, and every job badge carries its own phase.
+🔄 A Job Note Names The Source It Belongs To: the canvas note reads its wording from one map instead of a literal fallback, every job badge carries its own phase, and a job's own item noun wins when it sets one.
 🔄 A Configured Backend Says What It Is: a backend that is set up but returns no model now shows one diagnostics section naming the configured model and the reason discovery read nothing, instead of a fake model row that sent the backend name as a model name.
 🔄 One Row Per Model: a model seen under two providers, or pinned twice, is listed once, and a role bound to a model this install cannot reach is named on the health card.
-🔄 A Build Offers Nothing It Cannot Do: tabs, rail entries and folder tools that need an agent are absent here instead of present and inert.
+🔄 A Build Offers Nothing It Cannot Do: the Open menu agent group, the rail entries and the folder tools that need an agent are absent here instead of present and inert.
 
 🐛 Bug Fixes
 🐛 Health Cards Follow The Live Quota Ledger: the quota pause and tip rows froze after their first read and now update.
