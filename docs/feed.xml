@@ -39,21 +39,21 @@
       <link>https://github.com/Tetramatrix/Aicono/releases</link>
       <guid isPermaLink="false">aicono-1.0.11-1.0.13</guid>
       <pubDate>Thu, 26 Mar 2026 00:00:00 +0100</pubDate>
-      <description>Icon placement.</description>
+      <description>Fixed icon placement on the desktop.</description>
     </item>
     <item>
       <title>Aicono 1.0.10</title>
       <link>https://github.com/Tetramatrix/Aicono/releases</link>
       <guid isPermaLink="false">aicono-1.0.10</guid>
       <pubDate>Mon, 16 Mar 2026 00:00:00 +0100</pubDate>
-      <description>Pith-sdk batch size.</description>
+      <description>Fixed the batch size used with the Pith SDK.</description>
     </item>
     <item>
       <title>Aicono 1.0.9</title>
       <link>https://github.com/Tetramatrix/Aicono/releases</link>
       <guid isPermaLink="false">aicono-1.0.9</guid>
       <pubDate>Sun, 15 Mar 2026 00:00:00 +0100</pubDate>
-      <description>Ssl certificate.</description>
+      <description>Fixed an SSL certificate problem.</description>
     </item>
     <item>
       <title>Aicono 1.0.8</title>
@@ -67,14 +67,14 @@
       <link>https://github.com/Tetramatrix/Aicono/releases</link>
       <guid isPermaLink="false">aicono-1.0.7</guid>
       <pubDate>Thu, 12 Mar 2026 00:00:00 +0100</pubDate>
-      <description>Update Llama.cpp b8272. Llama.cpp support for AMD GPU. Built-in model organize function. Minor core engine update ( bugfixes, stability, architecture). Smaller binary.</description>
+      <description>Updated the bundled Llama.cpp build. Llama.cpp now supports AMD GPUs. Built-in model organize function. Minor core engine update (bugfixes, stability, architecture). Smaller binary.</description>
     </item>
     <item>
       <title>Aicono 1.0.4-1.0.6</title>
       <link>https://github.com/Tetramatrix/Aicono/releases</link>
       <guid isPermaLink="false">aicono-1.0.4-1.0.6</guid>
       <pubDate>Sat, 14 Feb 2026 00:00:00 +0100</pubDate>
-      <description>Bugfix Model Manager on-prem and cloud model activation.</description>
+      <description>Fixed model activation in the Model Manager for on premise and cloud models.</description>
     </item>
   </channel>
 </rss>

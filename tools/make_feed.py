@@ -107,6 +107,29 @@ BRAND_COPY = {
             "",
         ),
     ],
+    # The 1.0.x blocks were written as terse notes, not release copy: a dropped
+    # category word, an internal package name, an upstream build hash and three
+    # versions sharing one fragment all read badly once they become feed items.
+    "1.0.11-1.0.13": [
+        ("Icon placement.", "Fixed icon placement on the desktop."),
+    ],
+    "1.0.10": [
+        ("Pith-sdk batch size.", "Fixed the batch size used with the Pith SDK."),
+    ],
+    "1.0.9": [
+        ("Ssl certificate.", "Fixed an SSL certificate problem."),
+    ],
+    "1.0.8": [],
+    "1.0.7": [
+        ("Update Llama.cpp b8272.", "Updated the bundled Llama.cpp build."),
+        ("Llama.cpp support for AMD GPU.", "Llama.cpp now supports AMD GPUs."),
+    ],
+    "1.0.4-1.0.6": [
+        (
+            "Bugfix Model Manager on-prem and cloud model activation.",
+            "Fixed model activation in the Model Manager for on premise and cloud models.",
+        ),
+    ],
 }
 
 BACKSLASH_AMP = chr(92) + "&"
@@ -153,6 +176,9 @@ def sentence(text):
     text = text.replace(BACKSLASH_AMP, "&")
     text = text.replace(" " + EM_DASH + " ", ", ").replace(" " + EN_DASH + " ", ", ")
     text = text.replace(EM_DASH, "-").replace(EN_DASH, "-")
+    # Legacy bullets wrote "( bugfixes", which reads as a typo in a feed item.
+    text = re.sub(r"\(\s+", "(", text)
+    text = re.sub(r"\s+\)", ")", text)
     text = text.strip().rstrip(".")
     text = re.sub(r"\s+", " ", text)
     if not text:
