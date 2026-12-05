@@ -9,10 +9,12 @@ On Windows, Open windows is a source beside desktop icons and folders: it reads 
 ## Key features
 
 - Zero AI knowledge required: download, extract, run; default settings deliver classification, grouping and layout on Windows 10/11 64-bit.
+- Desktop boards on Linux: GNOME with Desktop Icons NG and XFCE read and write the desktop through the same platform seam the Windows path uses. A host without a supported backend reports read only with the reason instead of opening an empty board, and Apply is disabled with that reason rather than failing after the click.
 - 🧠 Advanced Model Management: Connect to multiple cloud, on-prem and local LLM backends including OpenAI, Mistral, Lemonade, Llamacpp, LM Studio, Ollama and many other compatible services. The model manager lists all available models and allows users to activate or deactivate models as needed for specific tasks.
   - Local and On-Prem Services: Lemonade, Llamacpp, LM Studio, Ollama and other self-hosted LLM solutions
   - Cloud Services: OpenAI, Mistral, Gemini and other cloud-based AI platforms
   - Flexible Configuration: Easily switch between different AI backends based on your needs, privacy requirements, and performance considerations
+- Managed model downloads: the Model Manager can fetch a managed catalog model without activating it. The row menu offers Download, Retry download and Cancel download, the name cell shows percent, transferred size and speed while the fetch runs, Delete is disabled when the row has no file, and a reload during a fetch picks the row up again.
 - Full WYSIWYG Canvas Editor: direct manipulation of workspace elements. Drag and drop icons between groups, rearrange groups, rename items, and adjust group boundaries with an intuitive visual interface.
 - WYSIWYG layout editor: select the desktop region, preview placement, and adjust grid size with a visual editor.
 - Smart layout engine: place icons neatly without overlaps and respects a user-defined working area.
