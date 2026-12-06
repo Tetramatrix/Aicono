@@ -219,10 +219,18 @@
         },
         {
           "@type": "Question",
+          "name": "Is there an installed version for Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Microsoft Store offers a signed package that installs Aicono like a normal Windows app: it appears in the Start menu and in Apps and features, and it updates itself. It is the same application as the portable executable. Choose the portable .exe when you want to run Aicono from any folder or from a USB stick with no installation. Get the installed build from the Microsoft Store."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How do I install Aicono on Linux?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The portable ELF runs after chmod +x Aicono, then ./Aicono. Install the .deb with sudo dpkg -i Aicono_*_amd64.deb on Debian, Ubuntu and Linux Mint, or the .rpm with sudo rpm -i Aicono-*.x86_64.rpm on Fedora, openSUSE and RHEL."
+            "text": "The portable ELF runs after one permission change. The packages install through your package manager.\nchmod +x Aicono\n./Aicono\nsudo dpkg -i Aicono_*_amd64.deb\nsudo rpm -i Aicono-*.x86_64.rpm\nUse the .deb on Debian, Ubuntu and Linux Mint, the .rpm on Fedora, openSUSE and RHEL, and the portable ELF anywhere else."
           }
         },
         {
@@ -238,7 +246,7 @@
           "name": "What happens if Windows Auto-Arrange is on?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Disable Windows Auto-Arrange for best results. Right-click your Desktop > View > uncheck Auto-arrange icons. Aicono needs full control to arrange your layout correctly."
+            "text": "Disable Windows Auto-Arrange for best results. Right-click your Desktop > View > uncheck Auto-arrange icons. Aicono needs full control to arrange your layout."
           }
         },
         {
@@ -254,7 +262,7 @@
           "name": "Can Aicono classify and group my open windows?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On Windows, yes. Open windows reads visible top-level windows into cards, classifies and groups them on a canvas just like your desktop, can recapture positions, update grouping, rename and move groups, and apply the tidy layout back to the real windows. A small always on top Window Overview in the system tray shows the saved board fit scaled with groups; double click any window in it to bring that real window to the front. The Window Overview never captures itself. Open windows and window focus are Windows only."
+            "text": "On Windows, yes. Open windows is a source: it reads the visible windows, classifies and groups them on a canvas just like your desktop, can recapture positions, update grouping, rename and move groups, and apply the arrangement back to the real windows. A small always on top Window Overview in the system tray shows the saved board fit scaled with groups; use it to navigate a messy desktop, then double click any window to bring that real window to the front. The Window Overview never captures itself. Open windows and window focus are Windows only."
           }
         },
         {
@@ -2694,6 +2702,10 @@ footer {
     <details class="faq-item">
       <summary>Can I run Aicono from a USB stick?</summary>
       <p>Yes. The Windows executable and the portable Linux ELF run from any folder, even a USB stick, with no installation and no admin rights. The .deb and .rpm packages install into the system.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is there an installed version for Windows?</summary>
+      <p>Yes. The Microsoft Store offers a signed package that installs Aicono like a normal Windows app: it appears in the Start menu and in Apps and features, and it updates itself. It is the same application as the portable executable. Choose the portable .exe when you want to run Aicono from any folder or from a USB stick with no installation. Get the installed build from the <a href="https://apps.microsoft.com/detail/9N5FS0JJCZQV" target="_blank" rel="noopener noreferrer">Microsoft Store</a>.</p>
     </details>
     <details class="faq-item">
       <summary>How do I install Aicono on Linux?</summary>
