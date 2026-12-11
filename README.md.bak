@@ -1,0 +1,168 @@
+# Aicono - AI intelligent desktop icon autopilot
+
+![Aicono: an AI grouped desktop board beside the Open windows board](docs/og-card.png)
+
+Aicono organizes what you keep on the desktop and beyond. One classifier reads your sources, groups them with AI, and lays those groups out as boards you can review, rename and reopen. The desktop stays the default: select a working area, let the classifier assign categories and arrange the icons into a neat, overlap-free layout with a live visual preview, then fine-tune every group in the WYSIWYG canvas editor. It runs portable with sane defaults out of the box.
+
+On Windows, Open windows is a source beside desktop icons and folders: it reads the visible windows, classifies and groups them on a canvas, then applies the arrangement back to the real windows. The tray Window Overview keeps that board always on top so you can navigate a messy desktop: zoom, pan or fit the board, then double click a card to bring that real window to the front.
+
+## Key features
+
+- Zero AI knowledge required: download, extract, run; default settings deliver classification, grouping and layout on Windows 10/11 64-bit.
+- Desktop boards on Linux: GNOME with Desktop Icons NG and XFCE read and write the desktop through the same platform seam the Windows path uses. A host without a supported backend reports read only with the reason instead of opening an empty board, and Apply is disabled with that reason rather than failing after the click.
+- 🧠 Advanced Model Management: Connect to multiple cloud, on-prem and local LLM backends including OpenAI, Mistral, Lemonade, Llamacpp, LM Studio, Ollama and many other compatible services. The model manager lists all available models and allows users to activate or deactivate models as needed for specific tasks.
+  - Local and On-Prem Services: Lemonade, Llamacpp, LM Studio, Ollama and other self-hosted LLM solutions
+  - Cloud Services: OpenAI, Mistral, Gemini and other cloud-based AI platforms
+  - Flexible Configuration: Easily switch between different AI backends based on your needs, privacy requirements, and performance considerations
+- Managed model downloads: the Model Manager can fetch a managed catalog model without activating it. The row menu offers Download, Retry download and Cancel download, the name cell shows percent, transferred size and speed while the fetch runs, Delete is disabled when the row has no file, and a reload during a fetch picks the row up again.
+- Full WYSIWYG Canvas Editor: direct manipulation of workspace elements. Drag and drop icons between groups, rearrange groups, rename items, and adjust group boundaries with an intuitive visual interface.
+- WYSIWYG layout editor: select the desktop region, preview placement, and adjust grid size with a visual editor.
+- Smart layout engine: place icons neatly without overlaps and respects a user-defined working area.
+- Native Rust and Tauri shell: the interface is a native desktop application with real windows, a system tray and native menus. It starts faster and keeps a smaller memory footprint than the previous shell, and still ships as one portable executable.
+- One classifier, every source: classify and group desktop icons and folders, local and remote Git repositories, standard and platform logs (Windows 11 System and Application, journald on Linux, macOS unified log), Polymarket public markets, music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, and Open windows (Windows only).
+- Open windows source (Windows only): reads the visible windows into cards, classifies and groups them on a canvas just like your desktop, can recapture positions, update grouping, rename groups, move groups, and apply the arrangement back to the real windows.
+- Window Overview mini map (Windows only): a small always on top tray window shows the saved windows board fit scaled with groups. Use it to navigate a messy desktop: zoom, pan or fit the board, then double click any window to bring that real window to the front. Drag groups, rename them, hide to tray, minimize, or dismiss. The Window Overview never captures itself.
+- A board per source: every source becomes its own board on the canvas, so you can review the categories, rename or drop groups, and reopen the board later without mixing layouts.
+- Source boards keep their arrangement: refreshing a board merges the new read into the layout you made, and Session History reopens, rescans or removes a saved board.
+- 3D graph inspector: click a node to open its details in a resizable panel that remembers its width per graph, or double click for the wider dialog.
+- Model diagnostics: a backend that is set up but returns no model is named with the reason, each model is listed once, and a role bound to a model this install cannot reach is flagged on the health card.
+- Ask in plain language: question a Git history, a log stream, a market snapshot or a listening archive and get answers from the data itself, with no account to connect.
+- Portable by design: no installation, no registry writes, and no system files touched, keeping the footprint minimal.
+- Visual fine-tuning: drag & drop icons between groups to reclassify them visually, resize and reposition groups directly on the canvas, and rename groups with real-time preview.
+
+## Screenshots
+
+![Aicono before and after: cluttered desktop vs organized board](docs/desktop_clutter.png)
+![Aicono classification board grouping desktop icons into categories](docs/desktop.png)
+![Aicono reading Open windows into classified and grouped cards on the canvas](docs/aicono_windows.png)
+![Aicono Window Overview mini map of grouped Open windows, always on top](docs/windows_overview.png)
+![Aicono classification board grouping log events into categories](docs/aicono_logs.png)
+![Aicono classification board grouping Windows log files into categories](docs/windows_log.png)
+![Aicono classifying and grouping music history archives into categories](docs/music_archives.png)
+![Aicono reading remote Git history into classified and grouped cards](docs/remote_git_log.png)
+![Aicono category review and taxonomy before grouping](docs/review_taxonomy.png)
+![Aicono reading Polymarket public markets into a grouped board with odds, correlation and expiry](docs/polymarket_trends.png)
+
+## Quick start
+
+- Download the portable archive, extract anywhere, and run Aicono.exe.
+- Optional: open the Model Manager to configure LLM backends and use the visual editor to fine-tune your desktop layout.
+
+## Technical Implementation
+
+### AI Model Performance
+
+Aicono uses AI models to intelligently classify and group desktop icons based on semantic meaning and logical relationships. The built-in default model is lightweight and works offline, but may not always classify icons perfectly, especially for less common applications. For optimal performance, we recommend using Llama 3.1 8b Instruct or higher models. Processing time depends entirely on the number of desktop icons - fewer icons mean faster processing times. Naturally, the best performance is achieved with paid cloud services.
+
+### Hardware Requirements
+
+- Built-in Models: Range from 1B parameter (806MB) to 20B parameter (12-16GB)
+- Recommended 8B Models (e.g., Llama 3.1 8b Instruct): Minimum 12 GB RAM or 8 GB VRAM for smooth operation
+- Hardware Requirements Increase with Model Size: Larger models with more parameters require higher specifications
+- Cloud Models: No local hardware requirements (requires internet connection)
+
+### Alternatives for Limited Hardware
+
+If your system has limited hardware resources, you have two main options:
+
+- Built-in Portable Model: Works fully offline but may classify complex icons as "Miscellaneous"
+- Cloud-based LLMs: Connect to services like OpenAI, Mistral, etc. for high accuracy without local hardware costs
+
+### Model Management
+
+Built-in Models: Range from 1B parameter (806MB) to 20B parameter (17-18GB). The smallest model (~806MB) is downloaded on first run and works fully offline. It is fast, but may sometimes classify complex icons as "Miscellaneous". For significantly better results, we recommend Llama 3.1 8b Instruct or higher models.
+
+AI Integration: Supports connection to both on-prem and cloud-based AI services:
+
+- Built-in Models: Pre-configured models accessible through the model manager.
+- On-Prem Services: Lemonade, Llamacpp, Ollama, and other self-hosted LLM solutions
+- Cloud Services: OpenAI, Mistral, and other cloud-based AI platforms (paid services provide the best performance)
+- Configuration: Switch between different AI backends based on requirements
+
+Note: Larger models can provide better classification and grouping, but require more memory and processing power. Processing time is directly proportional to the number of icons - fewer icons result in faster processing. For the best performance, especially with large desktops, we recommend using paid cloud services.
+
+## 🌐 Installation & Setup
+
+🌐 Website: https://tetramatrix.github.io/Aicono
+
+## 📥 Downloads
+
+- 🆕 Latest version: Aicono.exe v1.1.3
+- 🔢 MD5 Checksum (.exe): `docs/Aicono.exe.md5`, currently `3132a4eb39f3dbd9140adc17386a3b3b  Aicono.exe`, verify against the current artifact
+- 📥 Download: https://tetramatrix.github.io/Aicono
+- ⬇️ Direct Windows download: https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono.exe
+- ⬇️ Linux portable plus `.deb` plus `.rpm`: https://github.com/Tetramatrix/Aicono/releases/latest
+- 🏪 Microsoft Store: https://apps.microsoft.com/detail/9N5FS0JJCZQV
+
+## 🎨 Visual Fine-Tuning with WYSIWYG Canvas Editor
+
+✨ Aicono now features a full visual editor that allows you to fine-tune your desktop organization with an intuitive drag-and-drop interface. No more manual configuration needed!
+
+- 🖱️ Drag & Drop Icons: Simply drag icons between groups to reclassify them. For example, if the AI placed Steam in Work, just drag it to the Games group.
+- 🔄 Resize & Reposition Groups: Adjust the size and position of icon groups directly on the canvas.
+- ✏️ Rename Groups: Click on group names to rename them according to your preferences.
+- 👀 Visual Feedback: See changes in real-time as you make adjustments to your desktop layout.
+
+💡 The visual editor eliminates the need for manual configuration, making fine-tuning accessible to all users.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full version history.
+
+## 💰 Support the Development
+
+💝 If you find Aicono useful, please consider donating to support ongoing development!
+☕ Buy us a coffee or support via PayPal or Bitcoin Cash !
+
+🪙 Bitcoin Cash (BCH): bitcoincash:qrvhk77ujevd9n7jse4jewm99eg95at7tvc6m9v2vv
+💳 PayPal:paypal.me/Gigamegs
+
+🙏 Thank you for your support!
+
+## 🚀 Discover our Spaceship! 🚀
+
+🎮 Retro Arcade 2d side-scroller bullet-hell shmup game: Spaceship
+
+🌐 https://tetramatrix.github.io/spaceship/
+🎮 https://www.indiedb.com/games/new-spaceship
+🎮 https://tetramatrix.itch.io/old-school-retro-mini-game-spaceship
+
+## 🔍 Discover our other tools!
+
+### 🚀 RyzenZPilot - AMD Ryzen Power Management Tool
+
+💻 RyzenZPilot - AMD Ryzen Power Management Tool
+
+RyzenZPilot is a powerful tool for managing AMD Ryzen processor power settings on Windows.
+It allows users to adjust CPU performance, power limits, and thermal configurations
+for optimal performance and efficiency.
+
+🌐 Website: http://tetramatrix.github.io/RyzenZPilot
+💬 Discord: https://discord.gg/4QkQSfSATF
+
+### 🚀 Sorana - Visual AI Workspace
+
+🧠 Sorana is an AI-powered visual workspace that transforms how you organize and interact with digital files. Using semantic AI analysis, it automatically classifies and groups related files and folders onto a spatial 2D canvas, replacing traditional hierarchies with intuitive visual layouts. Build drag-and-drop workspaces and no-code agent pipelines, connect to on-prem or cloud AI backends (OpenAI, Mistral, LLamacpp, Lemonade, Ollama), and keep your data under your control.
+
+🌐 Website: https://tetramatrix.github.io/Sorana/
+📰 Softpedia: https://www.softpedia.com/get/System/File-Management/Sorana.shtml
+💬 Discord: https://discord.gg/4QkQSfSATF
+
+### 🧩 TabNeuron - AI spatial tab manager & research workspace 🧩
+
+TabNeuron breaks your browser tabs out of the tab bar and maps them onto an infinite 2D canvas. AI automatically groups them by content, you can chat with any page or the live internet, deploy no-code research agents, and sync your layout back to Chrome Tab Groups — all from a portable desktop app that runs fully offline with a built-in model.
+
+🌐 Website: http://tetramatrix.github.io/TabNeuron
+💬 Discord: https://discord.gg/4QkQSfSATF
+
+### Audrix - Real-time speech-to-text engine
+
+Real-time speech-to-text engine. Capture microphone or system audio, transcribe instantly with noise suppression and crosstalk detection. Runs entirely offline on Windows.
+
+🌐 Website: http://tetramatrix.github.io/Audrix
+
+### I Ging - Bilingual I Ching oracle
+
+Bilingual I Ching oracle. Cast hexagrams, browse all 64 hexagrams in three text editions, keep a journal, read the Chinese sexagenary clock.
+
+🌐 Website: https://tetramatrix.github.io/hexagram

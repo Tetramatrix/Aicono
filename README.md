@@ -26,7 +26,6 @@ On Windows, Open windows is a source beside desktop icons and folders: it reads 
 - Source boards keep their arrangement: refreshing a board merges the new read into the layout you made, and Session History reopens, rescans or removes a saved board.
 - 3D graph inspector: click a node to open its details in a resizable panel that remembers its width per graph, or double click for the wider dialog.
 - Model diagnostics: a backend that is set up but returns no model is named with the reason, each model is listed once, and a role bound to a model this install cannot reach is flagged on the health card.
-- Ask in plain language: question a Git history, a log stream, a market snapshot or a listening archive and get answers from the data itself, with no account to connect.
 - Portable by design: no installation, no registry writes, and no system files touched, keeping the footprint minimal.
 - Visual fine-tuning: drag & drop icons between groups to reclassify them visually, resize and reposition groups directly on the canvas, and rename groups with real-time preview.
 
