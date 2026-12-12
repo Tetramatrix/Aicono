@@ -19,8 +19,8 @@
      crossorigin="anonymous"></script>
 
 <title>Aicono: AI desktop organizer that classifies and groups everything</title>
-<meta name="description" content="Aicono uses AI to classify and group desktop icons, folders, Git repositories, system logs, music archives, Polymarket markets, Open windows and Taskbar icons (Windows only) into boards. Free, portable, Rust and Tauri.">
-<meta name="keywords" content="Aicono, AI desktop organizer, classify and group, source boards, session history, 3D graph inspector, window management, Open windows, Taskbar icons, Window Overview, desktop icons, Git, logs, music history, Rust, Tauri, portable, free, privacy, local AI">
+<meta name="description" content="Aicono uses AI to classify and group desktop icons, folders, Git repositories, system logs, music archives, Polymarket markets, Open windows, Taskbar icons, Installed apps and Tray app icons into boards, each also as a 3D graph. Free, portable, Rust and Tauri.">
+<meta name="keywords" content="Aicono, AI desktop organizer, classify and group, source boards, session history, 3D graph inspector, 3D workspace graph, window management, Open windows, Taskbar icons, Installed apps, Tray app icons, Window Overview, desktop icons, Git, logs, music history, Rust, Tauri, portable, free, privacy, local AI">
 <meta name="author" content="Tetramatrix">
 <meta name="publisher" content="Tetramatrix">
 <meta name="copyright" content="Aicono. Built for productivity.">
@@ -30,7 +30,7 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta property="og:title" content="Aicono: AI desktop organizer that classifies and groups everything">
-<meta property="og:description" content="Classify and group desktop icons, folders, Git repositories, system logs, music archives, Polymarket markets, Open windows and Taskbar icons (Windows only) with AI. Free, portable, and rebuilt in Rust and Tauri.">
+<meta property="og:description" content="Classify and group desktop icons, folders, Git repositories, system logs, music archives, Polymarket markets, Open windows, Taskbar icons, Installed apps and Tray app icons with AI, each source also as a 3D graph. Free, portable, and rebuilt in Rust and Tauri.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tetramatrix.github.io/Aicono/">
 <meta property="og:locale" content="en_US">
@@ -40,13 +40,13 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aicono AI desktop organizer grouping desktop icons, Open windows and Taskbar icons into clean boards">
+<meta property="og:image:alt" content="Aicono AI desktop organizer grouping desktop icons, Open windows, Taskbar icons, Installed apps and tray app icons into clean boards">
 <meta property="og:see_also" content="https://github.com/Tetramatrix/Aicono">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aicono: AI desktop organizer that classifies and groups everything">
-<meta name="twitter:description" content="Classify and group desktop icons, folders, Git repositories, system logs, music archives, Polymarket markets, Open windows and Taskbar icons (Windows only) with AI. Free, portable, and rebuilt in Rust and Tauri.">
+<meta name="twitter:description" content="Classify and group desktop icons, folders, Git repositories, system logs, music archives, Polymarket markets, Open windows, Taskbar icons, Installed apps and Tray app icons with AI, each source also as a 3D graph. Free, portable, and rebuilt in Rust and Tauri.">
 <meta name="twitter:image" content="https://tetramatrix.github.io/Aicono/og-card.png">
-<meta name="twitter:image:alt" content="Aicono AI desktop organizer grouping desktop icons, Open windows and Taskbar icons into clean boards">
+<meta name="twitter:image:alt" content="Aicono AI desktop organizer grouping desktop icons, Open windows, Taskbar icons, Installed apps and tray app icons into clean boards">
 <meta name="twitter:url" content="https://tetramatrix.github.io/Aicono/">
   <link rel="icon" href="Aicono.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -84,7 +84,7 @@
         "https://apps.microsoft.com/detail/9N5FS0JJCZQV",
         "https://discord.gg/4QkQSfSATF"
       ],
-      "knowsAbout": ["AI desktop organization", "desktop icon grouping", "Open windows", "Git history analysis", "log analysis", "music history"]
+      "knowsAbout": ["AI desktop organization", "desktop icon grouping", "Open windows", "Taskbar icons", "Installed apps", "Tray app icons", "Git history analysis", "log analysis", "music history"]
     }
   </script>
   <script type="application/ld+json">
@@ -94,7 +94,7 @@
       "@id": "https://tetramatrix.github.io/Aicono/#website",
       "name": "Aicono",
       "url": "https://tetramatrix.github.io/Aicono/",
-      "description": "Aicono uses AI to classify and group desktop icons, folders, Git repositories, system logs, music archives, Polymarket markets, Open windows and Taskbar icons (Windows only) into boards. Free, portable, Rust and Tauri.",
+      "description": "Aicono uses AI to classify and group desktop icons, folders, Git repositories, system logs, music archives, Polymarket markets, Open windows, Taskbar icons, Installed apps and Tray app icons into boards, each also as a 3D graph. Free, portable, Rust and Tauri.",
       "publisher": { "@id": "https://tetramatrix.github.io/Aicono/#org" },
       "inLanguage": "en"
     }
@@ -130,7 +130,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://tetramatrix.github.io/Aicono/#software",
       "name": "Aicono",
-      "description": "Aicono uses AI to classify and group desktop icons, folders, Git repositories, system logs, music archives, Polymarket markets, Open windows and Taskbar icons (Windows only) into boards. Free, portable, Rust and Tauri.",
+      "description": "Aicono uses AI to classify and group desktop icons, folders, Git repositories, system logs, music archives, Polymarket markets, Open windows, Taskbar icons, Installed apps and Tray app icons into boards, each also as a 3D graph. Free, portable, Rust and Tauri.",
       "operatingSystem": ["Windows 11", "Windows 10", "Linux"],
       "applicationCategory": ["DesktopApplication", "ProductivityApplication"],
       "applicationSubCategory": "AI desktop organizer",
@@ -153,11 +153,17 @@
         "https://tetramatrix.github.io/Aicono/aicono_logs.png",
         "https://tetramatrix.github.io/Aicono/aicono_windows.png",
         "https://tetramatrix.github.io/Aicono/taskbar_icons.png",
+        "https://tetramatrix.github.io/Aicono/installed_apps.png",
+        "https://tetramatrix.github.io/Aicono/tray_apps.png",
         "https://tetramatrix.github.io/Aicono/windows_overview.png",
         "https://tetramatrix.github.io/Aicono/music_archives.png",
         "https://tetramatrix.github.io/Aicono/remote_git_log.png",
         "https://tetramatrix.github.io/Aicono/review_taxonomy.png",
         "https://tetramatrix.github.io/Aicono/polymarket_trends.png",
+        "https://tetramatrix.github.io/Aicono/composition_graph.png",
+        "https://tetramatrix.github.io/Aicono/graph_spotify.png",
+        "https://tetramatrix.github.io/Aicono/graph_spotify_2.png",
+        "https://tetramatrix.github.io/Aicono/remote_git_log_graph.png",
         "https://tetramatrix.github.io/Aicono/og-card.png"
       ],
       "image": "https://tetramatrix.github.io/Aicono/og-card.png",
@@ -173,19 +179,21 @@
       ],
       "featureList": [
         "AI classification and grouping of icons and folders inside a configurable working area",
-        "Multi source classification and grouping across icons, folders, Git repositories, logs, music archives, Polymarket markets, Open windows and Taskbar icons (Windows only)",
+        "Multi source classification and grouping across icons, folders, Git repositories, logs, music archives, Polymarket markets, Open windows, Taskbar icons, Installed apps and Tray app icons",
         "Local and remote Git repository analysis classified and grouped into boards",
         "Log file and platform log analysis for Windows 11 System and Application, journald and the macOS unified log",
         "Music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm",
         "Public Polymarket market snapshots with odds, correlation, expiry and a grouped board",
         "Open windows source on Windows: reads visible top-level windows into cards, classifies and groups them on a canvas, recaptures positions, updates grouping, and applies the layout back to real windows",
         "Taskbar icons source on Windows: reads pinned shortcuts and running apps in taskbar order, classifies and groups them on a canvas, writes the pinned order back with Apply order, and saves a backup before every write",
+        "Installed apps source: reads the apps installed on your computer on Windows, Linux and MacOS, groups them on a board you can open from the canvas menu or the toolbar, shows each app by the size it takes on disk in the graph, and lets the inspector act on an app from the graph",
+        "Tray app icons source: reads the icons in your tray area onto a board where you can back up the current order, check that the icons belong together, move them into a new order in an order dialog, apply the new order or restore the old one",
         "Window Overview tray mini map on Windows: small always on top view of the saved windows board, fit scaled with groups, double click any window to bring the real window to the front, drag groups, rename, hide to tray, minimize, dismiss, never captures itself",
         "Desktop boards on Linux: GNOME with Desktop Icons NG and XFCE read and write the desktop, an unsupported host reports read only with the reason, and Apply is disabled with that reason",
         "Managed model downloads: the Model Manager fetches a managed catalog model without activating it, with Download, Retry download and Cancel download, percent, transferred size and speed, and a reload that picks the fetch up again",
         "Source boards that keep their saved arrangement when a board is refreshed",
         "Session history that reopens, rescans or removes a saved board",
-        "3D graph inspector with node details, a resizable panel width per graph and a wider details dialog",
+        "3D workspace graph for every source: folders, music archives, Git repositories, logs, Polymarket markets, Open windows, Taskbar icons, Installed apps and Tray app icons as one hub per group, navigable on all axes (rotate, zoom, pan), node size and link colour by source facts such as storage size and age, listening history, albums and top tracks in the sidebar inspector, filters by group, size and age, resizable panel width per graph and a wider details dialog",
         "Native Rust and Tauri desktop shell with native window management, system tray and native menus"
       ]
     }
@@ -256,7 +264,7 @@
           "name": "Can Aicono classify and group anything besides desktop icons?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Besides desktop icons and folders, Aicono opens Git repositories from local paths or remote URLs, standard log files and platform logs such as Windows 11 System and Application, journald on Linux and the macOS unified log, public Polymarket markets, and music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, and Open windows (Windows only), Taskbar icons (Windows only). Each source becomes its own board on the workspace canvas, so you can review the categories, rename the groups and reopen the board."
+            "text": "Yes. Besides desktop icons and folders, Aicono opens Git repositories from local paths or remote URLs, standard log files and platform logs such as Windows 11 System and Application, journald on Linux and the macOS unified log, public Polymarket markets, and music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, and Open windows (Windows only), Taskbar icons (Windows only), Installed apps and Tray app icons. Each source becomes its own board on the workspace canvas, so you can review the categories, rename the groups and reopen the board."
           }
         },
         {
@@ -1956,7 +1964,7 @@ footer {
   </div>
   <h1>Clean desktop.<br><em>Zero effort.</em></h1>
   <p class="hero-sub">
-    Aicono uses AI to organize your desktop and everything around it. Classify and group icons, folders, Git repositories, system logs, music history archives, Open windows and Taskbar icons (Windows only) into boards you can review, adjust and reopen. On Windows, Open windows reads visible top-level windows into cards, classifies and groups them, and can apply the arrangement back to real windows.
+    Aicono uses AI to organize your desktop and everything around it. Classify and group icons, folders, Git repositories, system logs, music history archives, Open windows, Taskbar icons, Installed apps and Tray app icons into boards you can review, adjust and reopen. On Windows, Open windows reads visible top-level windows into cards, classifies and groups them, and can apply the arrangement back to real windows.
   </p>
   <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin:0 auto var(--space-8);max-width:520px;">
     Runs from a USB stick. No install, no account, no cloud sync.
@@ -2007,6 +2015,8 @@ footer {
     <span class="source-chip">Desktop icons</span>
     <span class="source-chip">Open windows (Windows only)</span>
     <span class="source-chip">Taskbar icons (Windows only)</span>
+        <span class="source-chip">Installed apps</span>
+        <span class="source-chip">Tray app icons</span>
     <span class="source-chip">Folders</span>
     <span class="source-chip">Local Git</span>
     <span class="source-chip">Remote Git</span>
@@ -2048,7 +2058,7 @@ footer {
         <span class="brand-chip"><img src="brand-applemusic.svg" alt="" width="16" height="16" loading="lazy">Apple Music</span>
         <span class="brand-chip"><img src="brand-lastfm.svg" alt="" width="16" height="16" loading="lazy">Last.fm</span>
       </div>
-      <p>Open a ListenBrainz, Spotify, YouTube Music, Apple Music or Last.fm export where it already sits. Aicono reads the archive, classifies every artists into groups, and lays the groups out as a board that belongs to that folder. Review the categories before grouping, rename or drop what does not fit, and reopen the board later.</p>
+      <p>Open a ListenBrainz, Spotify, YouTube Music, Apple Music or Last.fm export. Aicono reads the archive, classifies every artists into groups, and lays the groups out. Review the categories before grouping, rename or drop what does not fit, and reopen the board later.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon">
@@ -2134,6 +2144,44 @@ footer {
       <img class="feature-shot" src="taskbar_icons.png" alt="Aicono canvas with Taskbar icons grouped into Web Browsers, AI, Development, File Management and Transfer, Media and Graphics, Networking and System Utilities" loading="lazy" decoding="async" width="940" height="684">
       <p>Taskbar icons is a source beside desktop icons, folders and Open windows. On Windows it reads the pinned shortcuts and the running apps in taskbar order, classifies and groups them on a canvas just like your desktop, then writes the pinned order back. Windows only.</p>
       <p>Rebuild reads the taskbar again, Update refreshes the grouping, and Apply order saves a backup first and writes the pinned order back. A restore button in the dialog puts the last backup back. Running app buttons stay where Windows puts them. The dialog also shows the last read time, the last write time, the backup count and any numbered pin names.</p>
+    </div>
+    <div class="feature-card large" id="installed-apps-source">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </div>
+      <h3>Installed apps, grouped on a canvas <span class="model-tag free">NEW</span></h3>
+      <img class="feature-shot" src="installed_apps.png" alt="Aicono Workspace Graph of installed apps: 183 apps in 8 groups (Browsers, Development Tools, Games, Media and Graphics, System Utilities, AI Assistants, Communication, File Transfer), node size by disk size" loading="lazy" decoding="async" width="841" height="687">
+      <p>Installed apps is a source beside desktop icons, folders and Open windows. It reads the apps installed on your computer on Windows, Linux and MacOS, groups them on a board you can open from the canvas menu or the toolbar, and shows each app in the graph by the size it takes on disk. The inspector lets you act on an app from the graph.</p>
+      <p>Filter by name, publisher or size, and reopen the board like any other source board. Rebuild reads the installed apps again, and Update refreshes the grouping while your saved groups stay in place.</p>
+    </div>
+    <div class="feature-card large" id="tray-app-icons-source">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 5h18M3 12h18M3 19h18"/><circle cx="7" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/>
+        </svg>
+      </div>
+      <h3>Tray app icons, grouped on a canvas <span class="model-tag free">NEW</span></h3>
+      <img class="feature-shot" src="tray_apps.png" alt="Aicono canvas with tray app icons grouped into Communication, AI Assistants, System Utilities, Hardware and Drivers, Storage Devices, Network Utilities, Security and Protection, and Media and Audio" loading="lazy" decoding="async" width="868" height="699">
+      <p>Tray app icons is a source beside desktop icons, folders, Open windows and Taskbar icons. It reads the icons in your tray area onto a board, classifies and groups them on a canvas just like your desktop, and lets you review the order before you change it.</p>
+      <p>Back up the current order, check that the icons belong together, and move them into a new order in an order dialog. Apply the new order or restore the old one from the backup.</p>
+    </div>
+    <div class="feature-card large" id="workspace-graph-3d">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="2.5"/><circle cx="4" cy="5" r="1.8"/><circle cx="20" cy="5" r="1.8"/><circle cx="4" cy="19" r="1.8"/><circle cx="20" cy="19" r="1.8"/><path d="M10.5 10.5 5.5 6.5M13.5 10.5 18.5 6.5M10.5 13.5 5.5 17.5M13.5 13.5 18.5 17.5M4 12h5.5M14.5 12H20"/>
+        </svg>
+      </div>
+      <h3>Every source as a 3D graph <span class="model-tag free">NEW</span></h3>
+      <div class="feature-shot-grid">
+        <img class="feature-shot" src="composition_graph.png" alt="Aicono composition 3D graph: every visible folder layer in one graph, 24 groups and 73 items, hubs per group with file nodes shaded by size and age" loading="lazy" decoding="async" width="1390" height="1067">
+        <img class="feature-shot" src="graph_spotify.png" alt="Aicono 3D graph of a Spotify and ListenBrainz archive: 6 groups and 3560 artists (House and Techno, Psytrance and Goa, Classic Rock, Funk and Soul, Jam and Funk, Progressive Rock), sidebar open on the Jam and Funk group" loading="lazy" decoding="async" width="1761" height="1152">
+        <img class="feature-shot" src="graph_spotify_2.png" alt="Aicono 3D graph inspector for one artist: Progressive Rock group with listening history, albums, top tracks and recent plays from the archive" loading="lazy" decoding="async" width="1390" height="1067">
+        <img class="feature-shot" src="remote_git_log_graph.png" alt="Aicono 3D graph of a remote Git repository: 12 groups and 521 history items, one hub per area of work, node size by storage and link colour by age" loading="lazy" decoding="async" width="1390" height="1067">
+      </div>
+      <p>Every source also shows as a 3D graph. The same classify and group board becomes a scene you can rotate, zoom and pan on all axes, with one hub per group and links that follow the source. The graph adds source facts to each node, such as file size and age for folders, listening history for a music archive, or history counts for Git, and the sidebar or inspector shows the hub and node details.</p>
+      <p>Folders, music archives, Git repositories, logs, Polymarket markets, Open windows, Taskbar icons, Installed apps and Tray app icons all open in the same graph. Filter by group, size or age, click a hub or a node to inspect it in the sidebar, and double click a file or folder to open it.</p>
     </div>
   </div>
 </section>
@@ -2225,9 +2273,9 @@ footer {
     <div class="overview-text">
       <p><strong>Aicono is your AI-powered desktop icon organizer.</strong> Unlike manual cleanup tools that require constant rework, Aicono builds an understanding of your desktop icons, classifies them logically, and groups them – Work, Games, Utilities, and more. Open it tomorrow and it remembers your preferences.</p>
       <p>Visualize your desktop structure, fine-tune with a drag-and-drop WYSIWYG editor, and let Aicono arrange everything without overlaps. Everything runs on your machine. Your files stay yours.</p>
-      <p>That same classifier now reaches beyond the desktop. Folders, local and remote Git repositories, standard log files, Windows 11 and platform logs, music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, Polymarket public markets, and Open windows (Windows only), Taskbar icons (Windows only) all become boards with their own groups. The interface itself is a native Rust and Tauri shell, with native windows, tray and menus.</p>
+      <p>That same classifier now reaches beyond the desktop. Folders, local and remote Git repositories, standard log files, Windows 11 and platform logs, music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, Polymarket public markets, and Open windows (Windows only), Taskbar icons (Windows only), Installed apps and Tray app icons all become boards with their own groups. The interface itself is a native Rust and Tauri shell, with native windows, tray and menus.</p>
     </div>
-    <div class="overview-slider" role="region" aria-label="Aicono screenshots including Open windows and Taskbar icons grouping and Window Overview" aria-roledescription="carousel">
+    <div class="overview-slider" role="region" aria-label="Aicono screenshots including Open windows, Taskbar icons, Installed apps and Tray app icons grouping, Window Overview and 3D graph views" aria-roledescription="carousel">
       <div class="slider-track">
         <figure class="slider-slide is-active">
           <img src="desktop.png" alt="Aicono classification board grouping desktop icons into categories" loading="lazy" width="1010" height="726">
@@ -2245,6 +2293,12 @@ footer {
           <img src="taskbar_icons.png" alt="Aicono Taskbar icons grouped into Web Browsers, AI, Development, File Management and Transfer, Media and Graphics, Networking and System Utilities" loading="lazy" decoding="async" width="940" height="684">
         </figure>
         <figure class="slider-slide">
+          <img src="installed_apps.png" alt="Aicono Workspace Graph of installed apps: 183 apps in 8 groups (Browsers, Development Tools, Games, Media and Graphics, System Utilities, AI Assistants, Communication, File Transfer), node size by disk size" loading="lazy" decoding="async" width="841" height="687">
+        </figure>
+        <figure class="slider-slide">
+          <img src="tray_apps.png" alt="Aicono canvas with tray app icons grouped into Communication, AI Assistants, System Utilities, Hardware and Drivers, Storage Devices, Network Utilities, Security and Protection, and Media and Audio" loading="lazy" decoding="async" width="868" height="699">
+        </figure>
+        <figure class="slider-slide">
           <img src="windows_overview.png" alt="Aicono Window Overview mini map of grouped Open windows, always on top" loading="lazy" decoding="async" width="258" height="189">
         </figure>
         <figure class="slider-slide">
@@ -2258,6 +2312,18 @@ footer {
         </figure>
         <figure class="slider-slide">
           <img src="polymarket_trends.png" alt="Aicono reading Polymarket public markets into a grouped board with odds, correlation and expiry" loading="lazy" decoding="async" width="1038" height="858">
+        </figure>
+        <figure class="slider-slide">
+          <img src="composition_graph.png" alt="Aicono composition 3D graph: every visible folder layer in one graph, 24 groups and 73 items, hubs per group with file nodes shaded by size and age" loading="lazy" decoding="async" width="1390" height="1067">
+        </figure>
+        <figure class="slider-slide">
+          <img src="graph_spotify.png" alt="Aicono 3D graph of a Spotify and ListenBrainz archive: 6 groups and 3560 artists (House and Techno, Psytrance and Goa, Classic Rock, Funk and Soul, Jam and Funk, Progressive Rock), sidebar open on the Jam and Funk group" loading="lazy" decoding="async" width="1761" height="1152">
+        </figure>
+        <figure class="slider-slide">
+          <img src="graph_spotify_2.png" alt="Aicono 3D graph inspector for one artist: Progressive Rock group with listening history, albums, top tracks and recent plays from the archive" loading="lazy" decoding="async" width="1390" height="1067">
+        </figure>
+        <figure class="slider-slide">
+          <img src="remote_git_log_graph.png" alt="Aicono 3D graph of a remote Git repository: 12 groups and 521 history items, one hub per area of work, node size by storage and link colour by age" loading="lazy" decoding="async" width="1390" height="1067">
         </figure>
       </div>
       <button type="button" class="slider-arrow slider-prev" aria-label="Previous screenshot">&#8249;</button>
@@ -2346,7 +2412,7 @@ footer {
         <img class="feature-shot" src="remote_git_log.png" alt="Aicono reading remote Git history into classified and grouped cards" loading="lazy" decoding="async" width="1086" height="800">
         <img class="feature-shot" src="polymarket_trends.png" alt="Aicono reading Polymarket public markets into a grouped board with odds, correlation and expiry" loading="lazy" decoding="async" width="1038" height="858">
       </div>
-      <p>One classifier runs across every source: desktop icons, folders, Git repositories, log files, music archives, Polymarket markets and Open windows (Windows only), Taskbar icons (Windows only). Categories follow meaning rather than file type, whatever the source. The built-in lightweight model works offline; connect larger models through Lemonade, Ollama, or cloud APIs for better accuracy.</p>
+      <p>One classifier runs across every source: desktop icons, folders, Git repositories, log files, music archives, Polymarket markets and Open windows (Windows only), Taskbar icons (Windows only), Installed apps and Tray app icons. Categories follow meaning rather than file type, whatever the source. The built-in lightweight model works offline; connect larger models through Lemonade, Ollama, or cloud APIs for better accuracy.</p>
     </div>
             <div class="feature-column">
     <div class="feature-card feature-card--compact">
@@ -2741,7 +2807,7 @@ footer {
     </details>
     <details class="faq-item">
       <summary>Can Aicono classify and group anything besides desktop icons?</summary>
-      <p>Yes. Besides desktop icons and folders, Aicono opens Git repositories from local paths or remote URLs, standard log files and platform logs such as Windows 11 System and Application, journald on Linux and the macOS unified log, public Polymarket markets, and music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, and Open windows (Windows only), Taskbar icons (Windows only). Each source becomes its own board on the workspace canvas, so you can review the categories, rename the groups and reopen the board.</p>
+      <p>Yes. Besides desktop icons and folders, Aicono opens Git repositories from local paths or remote URLs, standard log files and platform logs such as Windows 11 System and Application, journald on Linux and the macOS unified log, public Polymarket markets, and music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, and Open windows (Windows only), Taskbar icons (Windows only), Installed apps and Tray app icons. Each source becomes its own board on the workspace canvas, so you can review the categories, rename the groups and reopen the board.</p>
     </details>
     <details class="faq-item" id="faq-live-windows">
       <summary>Can Aicono classify and group my open windows?</summary>

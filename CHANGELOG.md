@@ -2,6 +2,25 @@
 
 Download and overview: https://tetramatrix.github.io/Aicono/
 
+📅 12.12.26 - Version 1.1.5
+
+🆕 New Features
+🆕 Installed Apps As A Source: Aicono reads the apps installed on your computer on Windows, Linux and MacOS. The apps open as a grouped board from the canvas menu or the toolbar. The 3D graph shows each app by the size it takes on disk. The inspector lets you act on an app, and the graph shows the shared app menu on a right click.
+🆕 Tray App Icons As A Source (Windows only): Aicono reads the icons in your tray area onto a grouped board. It backs up the current order first. You move the icons into a new order in an order dialog, apply the new order, or restore the old one.
+🆕 Every Source As A 3D Graph: every classify and group board also opens as a 3D graph you can rotate, zoom and pan on all axes, with one hub per group. Node size shows storage size and link colour shows age, and the sidebar adds source facts such as file size and listening history. Graph search now finds text in nested node details. App nodes use the install size.
+🆕 A Fresh Read Asks First: when a saved board already exists for a source, Aicono asks before it reads the source again.
+
+🔄 Improvements & Changes
+🔄 An Update Reuses The Saved Groups: refreshing a windows, taskbar, tray, apps, Git, log or Polymarket board keeps the saved grouping. It does not group from zero again.
+🔄 Boards Stay Clean On An Update Read: project agent cards no longer leak onto the windows, taskbar, tray and layout boards. The installed apps board repairs a damaged layout and keeps its fixed card size when a save merges a refresh.
+🔄 Cleaner App Boards: apps boards get a fallback menu, app group titles stay inside their frames, and app groups get cleaner spacing.
+🔄 Clearer Order Dialogs: the taskbar and tray order dialogs show the backup path once and show skipped items. Both dialogs now share one order list with stable row keys.
+
+🐛 Bug Fixes
+🐛 Tray Apply Is More Reliable: missing cards are listed and the rest still apply. The read waits for a stable tray count before it judges the order. Live icons are found in every shell identity form, and each live record moves to its canvas slot. Very large record ids stay exact as text, an unreadable id fails closed, and each apply error shows once.
+🐛 The Graph Picks The Right Hub: hover, click and menu now pick the hub near the pointer. Hover text shows in one guarded box.
+🐛 Small Board Fixes: the app card menu now uses the folder path. The collections status keeps its fallback to cache board kinds.
+
 📅 09.12.26 - Version 1.1.4
 
 🆕 New Features

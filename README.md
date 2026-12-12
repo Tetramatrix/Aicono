@@ -19,11 +19,15 @@ On Windows, Open windows is a source beside desktop icons and folders: it reads 
 - WYSIWYG layout editor: select the desktop region, preview placement, and adjust grid size with a visual editor.
 - Smart layout engine: place icons neatly without overlaps and respects a user-defined working area.
 - Native Rust and Tauri shell: the interface is a native desktop application with real windows, a system tray and native menus. It starts faster and keeps a smaller memory footprint than the previous shell, and still ships as one portable executable.
-- One classifier, every source: classify and group desktop icons and folders, local and remote Git repositories, standard and platform logs (Windows 11 System and Application, journald on Linux, macOS unified log), Polymarket public markets, music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, and Open windows (Windows only).
+- One classifier, every source: classify and group desktop icons and folders, local and remote Git repositories, standard and platform logs (Windows 11 System and Application, journald on Linux, macOS unified log), Polymarket public markets, music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, Open windows (Windows only), Taskbar icons (Windows only), Installed apps and Tray app icons.
 - Open windows source (Windows only): reads the visible windows into cards, classifies and groups them on a canvas just like your desktop, can recapture positions, update grouping, rename groups, move groups, and apply the arrangement back to the real windows.
+- Taskbar icons source (Windows only): reads the pinned shortcuts and running apps in taskbar order into cards, classifies and groups them on a canvas, writes the pinned order back with Apply order, and saves a backup before every write.
+- Installed apps source: reads the apps installed on your computer on Windows, Linux and MacOS into a board from the canvas menu or the toolbar, groups them, shows each app in the graph by the size it takes on disk, and lets the inspector act on an app from the graph.
+- Tray app icons source: reads the icons in your tray area onto a board, backs up the current order, lets you move icons into a new order in an order dialog, and applies the new order or restores the old one.
 - Window Overview mini map (Windows only): a small always on top tray window shows the saved windows board fit scaled with groups. Use it to navigate a messy desktop: zoom, pan or fit the board, then double click any window to bring that real window to the front. Drag groups, rename them, hide to tray, minimize, or dismiss. The Window Overview never captures itself.
 - A board per source: every source becomes its own board on the canvas, so you can review the categories, rename or drop groups, and reopen the board later without mixing layouts.
 - Source boards keep their arrangement: refreshing a board merges the new read into the layout you made, and Session History reopens, rescans or removes a saved board.
+- 3D graph for every source: every classify and group board also opens as a 3D graph you can rotate, zoom and pan on all axes, with one hub per group. Node size shows storage size and link colour shows age, and the sidebar adds source facts such as file size, listening history, albums and top tracks. Click a hub or a node to inspect it, filter by group, size or age, and double click a file or folder to open it. Folders, music archives, Git repositories, logs, Polymarket markets, Open windows, Taskbar icons, Installed apps and Tray app icons all open in the same graph.
 - 3D graph inspector: click a node to open its details in a resizable panel that remembers its width per graph, or double click for the wider dialog.
 - Model diagnostics: a backend that is set up but returns no model is named with the reason, each model is listed once, and a role bound to a model this install cannot reach is flagged on the health card.
 - Portable by design: no installation, no registry writes, and no system files touched, keeping the footprint minimal.
@@ -39,8 +43,14 @@ On Windows, Open windows is a source beside desktop icons and folders: it reads 
 ![Aicono classification board grouping Windows log files into categories](docs/windows_log.png)
 ![Aicono classifying and grouping music history archives into categories](docs/music_archives.png)
 ![Aicono reading remote Git history into classified and grouped cards](docs/remote_git_log.png)
+![Aicono Workspace Graph of installed apps: 183 apps in 8 groups, node size by disk size](docs/installed_apps.png)
+![Aicono canvas with tray app icons grouped into 8 groups](docs/tray_apps.png)
 ![Aicono category review and taxonomy before grouping](docs/review_taxonomy.png)
 ![Aicono reading Polymarket public markets into a grouped board with odds, correlation and expiry](docs/polymarket_trends.png)
+![Aicono composition 3D graph: every visible folder layer in one graph, 24 groups and 73 items, hubs per group with file nodes shaded by size and age](docs/composition_graph.png)
+![Aicono 3D graph of a Spotify and ListenBrainz archive: 6 groups and 3560 artists, sidebar open on the Jam and Funk group](docs/graph_spotify.png)
+![Aicono 3D graph inspector for one artist: Progressive Rock group with listening history, albums, top tracks and recent plays from the archive](docs/graph_spotify_2.png)
+![Aicono 3D graph of a remote Git repository: 12 groups and 521 history items, one hub per area of work, node size by storage and link colour by age](docs/remote_git_log_graph.png)
 
 ## Quick start
 
