@@ -2,6 +2,20 @@
 
 Download and overview: https://tetramatrix.github.io/Aicono/
 
+📅 15.12.26 - Version 1.1.6
+
+🆕 New Features
+🆕 Driver Store On A Board (Windows only): the Driver Store opens from the Open menu, next to Installed apps. Cards show provider, class, version and signer, and the 3D graph shows package size and age. The card menu offers Open folder, Copy path, Copy published name and Export package. You can view the devices that use a package, and you can delete a package after you type its published name. The app asks for Windows approval when it needs admin rights.
+🆕 Member Tools And Details In The 3D Graph: a group member list gets search, sort, paging, Show all and Show less that stay pinned while the list scrolls. Click a member, or press Enter or Space, to open its details in a dialog while the group stays in the sidebar. Every node answers a right click with Show details and Focus In Graph. Closing a dialog returns focus to the item that opened it.
+
+🔄 Improvements & Changes
+🔄 Hubs Size By Their Share: group hubs and the root in the 3D graph now size by bytes or raw log occurrences. App and driver filter chips sort by size, and log hubs show occurrence totals. Boards without sizes keep their count size rule.
+🔄 The Version Stamp And Startup Port Are Reliable: two builds can no longer overwrite the version stamp of each other, and the version shown matches the build. Port search now walks to the last port instead of stopping after a fixed span, so a reserved port range no longer blocks startup.
+
+🐛 Bug Fixes
+🐛 Group Titles Follow Wrapped Text: every group title now sits above its frame and stays fully clickable when the title wraps onto more than one line, on all boards.
+🐛 Driver Store Reads The Real Package List: the Driver Store board reads the real package columns, matches each package to its own folder, and shows a clear error when the store cannot be read.
+
 📅 12.12.26 - Version 1.1.5
 
 🆕 New Features
