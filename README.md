@@ -97,7 +97,7 @@ Note: Larger models can provide better classification and grouping, but require 
 ## 📥 Downloads
 
 - 🆕 Latest version: Aicono.exe v1.1.3
-- 🔢 MD5 Checksum (.exe): `docs/Aicono.exe.md5`, currently `3132a4eb39f3dbd9140adc17386a3b3b  Aicono.exe`, verify against the current artifact
+- 🔢 MD5 Checksum (.exe): `legacy/Aicono.exe.md5`, currently `3132a4eb39f3dbd9140adc17386a3b3b  Aicono.exe`, verify against the current artifact
 - 📥 Download: https://tetramatrix.github.io/Aicono
 - ⬇️ Direct Windows download: https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono.exe
 - ⬇️ Linux portable plus `.deb` plus `.rpm`: https://github.com/Tetramatrix/Aicono/releases/latest

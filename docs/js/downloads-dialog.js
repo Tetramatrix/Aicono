@@ -54,7 +54,7 @@
           option(RELEASE + '/download/Aicono.exe', 'Latest release',
             'Always the newest published release, served by GitHub Releases. Windows 11, portable, no installer.',
             { role: 'windows' }),
-          option('https://github.com/Tetramatrix/Aicono/raw/refs/heads/main/docs/Aicono.exe', 'Legacy build',
+          option('https://github.com/Tetramatrix/Aicono/raw/refs/heads/main/legacy/Aicono.exe', 'Legacy build',
             'The previous build, kept for a limited time for existing setups. Windows 11, portable, the same file the site offered before.',
             { tag: 'compatibility' })
         ],
