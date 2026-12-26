@@ -63,16 +63,16 @@
     {
       id: 'downloadModalLinux',
       html: dialog('Linux', 'Download Linux',
-        'A portable binary or a package for your distribution. The portable build runs from any folder or USB stick, no installation.',
+        'A portable binary or a package for your distribution. All Linux builds need glibc 2.39 or newer. The portable build runs from any folder or USB stick, no installation.',
         [
           option(RELEASE + '/download/Aicono', 'Aicono',
-            'Portable ELF binary. Run it from any folder or USB stick, no installation.',
+            'Portable ELF binary. Needs glibc 2.39 or newer. Run it from any folder or USB stick, no installation.',
             { role: 'linux-portable', refreshLabel: true }),
           option(RELEASE, 'Linux .rpm package',
-            'Fedora, openSUSE, RHEL and other rpm based distributions.',
+            'Fedora 40 or newer, RHEL 10 or newer, openSUSE Leap 16 or newer, and other rpm based distributions with glibc 2.39 or newer.',
             { role: 'linux-rpm', refreshLabel: true }),
           option(RELEASE, 'Linux .deb package',
-            'Debian, Ubuntu, Linux Mint and other apt based distributions.',
+            'Debian 13 or newer, Ubuntu 24.04 or newer, Linux Mint 22 or newer, and other apt based distributions with glibc 2.39 or newer.',
             { role: 'linux-deb', refreshLabel: true })
         ],
         'Latest links always point at the current GitHub release; the release page lists the package checksums.')

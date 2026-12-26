@@ -20,7 +20,7 @@
 
 <title>Aicono: AI desktop organizer that classifies and groups everything</title>
 <meta name="description" content="Aicono uses AI to classify and group desktop icons on Windows and Linux, plus folders, Git repositories, system logs, music archives, Polymarket markets and Installed apps into boards, each also as a 3D graph. Apply writes desktop icon positions on Windows, GNOME with Desktop Icons NG, and XFCE with a supported layout file. KDE Plasma and other unsupported Linux desktops are read only, and macOS does not support desktop icons. On Windows only, it also groups Open windows, Taskbar icons and Tray app icons. Free, portable, Rust and Tauri.">
-<meta name="keywords" content="Aicono, AI desktop organizer, classify and group, source boards, session history, 3D graph inspector, 3D workspace graph, window management, Open windows, Taskbar icons, Installed apps, Tray app icons, Window Overview, desktop icons, Git, logs, music history, Rust, Tauri, portable, free, privacy, local AI">
+<meta name="keywords" content="Aicono, AI desktop organizer, classify and group, source boards, session history, 3D graph inspector, 3D workspace graph, window management, Open windows, Taskbar icons, Installed apps, Tray app icons, Window Overview, desktop icons, Git, logs, music history, Rust, Tauri, portable, free, privacy, local AI, BYOK">
 <meta name="author" content="Tetramatrix">
 <meta name="publisher" content="Tetramatrix">
 <meta name="copyright" content="Aicono. Built for productivity.">
@@ -143,7 +143,7 @@
         "https://apps.microsoft.com/detail/9N5FS0JJCZQV"
       ],
       "installUrl": "https://github.com/Tetramatrix/Aicono/releases/latest",
-      "softwareRequirements": "Windows 10 or 11 64-bit, or Linux; optional local or cloud LLM backend for classification; Open windows, Taskbar icons and Tray app icons require Windows.",
+      "softwareRequirements": "Windows 10 or 11 64-bit, or Linux with glibc 2.39 or newer; choose a local LLM or a cloud LLM with your own API key (BYOK) for classification; Open windows, Taskbar icons and Tray app icons require Windows.",
       "releaseNotes": "https://github.com/Tetramatrix/Aicono/blob/main/CHANGELOG.md",
       "screenshot": [
         "https://tetramatrix.github.io/Aicono/desktop_clutter.png",
@@ -208,7 +208,7 @@
           "name": "Does Aicono cost anything?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Aicono is completely free to download and use. You can connect local AI models (Lemonade, Ollama, Llama.cpp) that run offline, or use cloud APIs with your own key for better accuracy."
+            "text": "Aicono is completely free to download and use. You can run local AI models (Lemonade, Ollama, Llama.cpp) offline, or bring your own cloud API key (BYOK) for better accuracy."
           }
         },
         {
@@ -232,7 +232,7 @@
           "name": "Can I run Aicono from a USB stick?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The Windows executable and the portable Linux ELF run from any folder, even a USB stick, with no installation and no admin rights. The .deb and .rpm packages install into the system."
+            "text": "Yes. The Windows executable runs from any folder, even a USB stick, with no installation and no admin rights. The portable Linux ELF does the same on glibc 2.39 or newer. The .deb and .rpm packages install into the system."
           }
         },
         {
@@ -248,7 +248,7 @@
           "name": "How do I install Aicono on Linux?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The portable ELF runs after one permission change. The packages install through your package manager.\nchmod +x Aicono\n./Aicono\nsudo dpkg -i Aicono_*_amd64.deb\nsudo rpm -i Aicono-*.x86_64.rpm\nUse the .deb on Debian, Ubuntu and Linux Mint, the .rpm on Fedora, openSUSE and RHEL, and the portable ELF anywhere else."
+            "text": "All Linux builds need glibc 2.39 or newer. The portable ELF runs after one permission change. The packages install through your package manager.\nchmod +x Aicono\n./Aicono\nsudo dpkg -i Aicono_*_amd64.deb\nsudo rpm -i Aicono-*.x86_64.rpm\nUse the .deb on Debian 13 or newer, Ubuntu 24.04 or newer and Linux Mint 22 or newer. Use the .rpm on Fedora 40 or newer, RHEL 10 or newer and openSUSE Leap 16 or newer."
           }
         },
         {
@@ -256,7 +256,7 @@
           "name": "What AI models are supported?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The built-in lightweight model runs fully offline. For better accuracy, connect Lemonade, Ollama, Llama.cpp, or cloud services like OpenAI and Mistral. The Model Manager lets you browse, favorite, and probe models."
+            "text": "The built-in lightweight model runs fully offline. For better accuracy, connect a local backend such as Lemonade, Ollama or Llama.cpp, or bring your own cloud API key (BYOK) for services like OpenAI and Mistral. The Model Manager lets you browse, favorite and probe models."
           }
         },
         {
@@ -2056,14 +2056,14 @@ footer {
 <section class="hero">
   <div class="hero-eyebrow">
     <span class="badge-dot" style="background:var(--color-primary)"></span>
-    AI Desktop Organizer / Free &amp; Portable
+    AI Desktop Organizer / Local AI or BYOK
   </div>
   <h1>Clean desktop.<br><em>Zero effort.</em></h1>
   <p class="hero-sub">
     Aicono uses AI to organize your desktop and beyond. Classify and group desktop icons, folders, Git repositories, logs, music archives, Polymarket markets and Installed apps into boards you can review and adjust. Apply writes desktop icon positions on Windows, GNOME with Desktop Icons NG, and XFCE with a supported layout file; KDE Plasma and other unsupported Linux desktops are read only, and macOS does not support desktop icons. On Windows only, it also groups Open windows, Taskbar icons and Tray app icons.
   </p>
   <p class="hero-note">
-    Runs from a USB stick. No install, no account, no cloud sync.
+    Runs from a USB stick. No install, no Aicono account and no cloud sync. Choose a local AI model or bring your own cloud API key (BYOK).
   </p>
   <div class="hero-actions">
     <a href="https://github.com/Tetramatrix/Aicono/releases/latest" class="btn-primary" data-download-open="windows" aria-haspopup="dialog" aria-controls="downloadModalWindows">Download Windows</a>
@@ -2095,8 +2095,8 @@ footer {
       <span class="stat-label">Powered</span>
     </div>
     <div class="stat">
-      <span class="stat-number">Local</span>
-      <span class="stat-label">Privacy First</span>
+      <span class="stat-number">Local or BYOK</span>
+      <span class="stat-label">Your Choice</span>
     </div>
   </div>
 </section>
@@ -2289,7 +2289,7 @@ footer {
 <section class="section" id="how-it-works">
   <div class="section-header">
     <h2>What is <em>Aicono?</em></h2>
-    <p>A desktop icon organizer with AI for Windows and Linux. It runs locally and respects your privacy.</p>
+    <p>A desktop icon organizer with AI for Windows and Linux. Run a local AI model or bring your own cloud API key (BYOK).</p>
   </div>
   <div class="steps">
     <div class="step">
@@ -2301,7 +2301,7 @@ footer {
     <div class="step">
       <div class="step-number">2</div>
       <h3>AI classifies and groups your icons</h3>
-      <p>Aicono classifies your desktop icons into categories and groups them – Work, Games, Utilities, and more – using a local AI model.</p>
+      <p>Aicono classifies your desktop icons into categories and groups them, such as Work, Games and Utilities, using a local AI model or your own cloud API key (BYOK).</p>
     </div>
     <div class="step-arrow">→</div>
     <div class="step">
@@ -2371,7 +2371,7 @@ footer {
   <div class="overview-grid">
     <div class="overview-text">
       <p><strong>Aicono is your AI-powered desktop icon organizer.</strong> Unlike manual cleanup tools that require constant rework, Aicono builds an understanding of your desktop icons, classifies them logically, and groups them – Work, Games, Utilities, and more. Open it tomorrow and it remembers your preferences.</p>
-      <p>Visualize your desktop structure, fine-tune with a drag-and-drop WYSIWYG editor, and let Aicono arrange everything without overlaps. Everything runs on your machine. Your files stay yours.</p>
+      <p>Visualize your desktop structure, fine-tune with a drag-and-drop WYSIWYG editor, and let Aicono arrange everything without overlaps. Run a local AI model to keep processing on your machine, or bring your own cloud API key (BYOK). Your files stay yours.</p>
       <p>That same classifier now reaches beyond the desktop. Folders, local and remote Git repositories, standard log files, Windows 11 and platform logs, music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, Polymarket public markets and Installed apps all become boards with their own groups. On Windows only, Open windows, Taskbar icons and Tray app icons join them. The interface itself is a native Rust and Tauri shell, with native windows, tray and menus.</p>
     </div>
     <div class="overview-slider" role="region" aria-label="Aicono screenshots including Open windows, Taskbar icons, Installed apps and Tray app icons grouping, Window Overview and 3D graph views" aria-roledescription="carousel">
@@ -2447,7 +2447,7 @@ footer {
 <section class="section section-alt" id="why-aicono">
   <div class="section-header">
     <h2>Why <em>Aicono?</em></h2>
-    <p>Your desktop AI assistant that respects your privacy and works offline.</p>
+    <p>Your desktop AI assistant that respects your privacy. Run a local AI model offline, or bring your own cloud API key (BYOK).</p>
   </div>
   <div class="problem-grid">
     <div class="problem-card">
@@ -2460,11 +2460,11 @@ footer {
     </div>
     <div class="problem-card">
       <h3>Other tools need cloud accounts</h3>
-      <p>Aicono runs fully on your machine. No uploads, no accounts, no cloud sync unless you choose it.</p>
+      <p>Aicono has no account system. Run a local model on your machine, or bring your own cloud API key (BYOK). No cloud sync unless you choose it.</p>
     </div>
     <div class="problem-card">
       <h3>AI classification can be hit-or-miss</h3>
-      <p>Built-in AI models handle most cases. For advanced users, connect larger custom models through Lemonade, Ollama, or cloud APIs for better accuracy.</p>
+      <p>Built-in AI models handle most cases. For advanced users, connect larger local models through Lemonade, Ollama or Llama.cpp, or bring your own cloud API key (BYOK) for better accuracy.</p>
     </div>
     <div class="problem-card">
       <h3>No feedback loop</h3>
@@ -2511,7 +2511,7 @@ footer {
         <img class="feature-shot" src="remote_git_log.png" alt="Aicono reading remote Git history into classified and grouped cards" loading="lazy" decoding="async" width="1086" height="800">
         <img class="feature-shot" src="polymarket_trends.png" alt="Aicono reading Polymarket public markets into a grouped board with odds, correlation and expiry" loading="lazy" decoding="async" width="1038" height="858">
       </div>
-      <p>One classifier runs across every source: desktop icons, folders, Git repositories, log files, music archives, Polymarket markets and Installed apps. On Windows only, it also covers Open windows, Taskbar icons and Tray app icons. Categories follow meaning rather than file type, whatever the source. The built-in lightweight model works offline; connect larger models through Lemonade, Ollama, or cloud APIs for better accuracy.</p>
+      <p>One classifier runs across every source: desktop icons, folders, Git repositories, log files, music archives, Polymarket markets and Installed apps. On Windows only, it also covers Open windows, Taskbar icons and Tray app icons. Categories follow meaning rather than file type, whatever the source. Choose the built-in lightweight model for offline use, connect larger local models through Lemonade, Ollama or Llama.cpp, or bring your own cloud API key (BYOK) for better accuracy.</p>
     </div>
             <div class="feature-column">
     <div class="feature-card feature-card--compact">
@@ -2539,7 +2539,7 @@ footer {
         </svg>
       </div>
       <h3>AI model performance</h3>
-      <p>Built-in default model is lightweight and works offline. For optimal results, use Llama 3.1 8B or higher. Processing scales with icon count.</p>
+      <p>The built-in default model is lightweight and works offline. For optimal results, use Llama 3.1 8B or higher on a local backend, or bring your own cloud API key (BYOK). Processing scales with icon count.</p>
     </div>
 <div class="feature-card ad-card">
       <ins class="adsbygoogle"
@@ -2612,7 +2612,7 @@ footer {
     <div class="feature-card">
       <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-4 2"/><path d="M6 12v5l6 3 6-3v-5"/></svg></div>
       <h3>Home &amp; personal use</h3>
-      <p>Organize photos, documents, bills, and personal files. Keep sensitive data local with no cloud uploads.</p>
+      <p>Organize photos, documents, bills and personal files. Use a local AI model to keep sensitive data on your machine, or bring your own cloud API key (BYOK).</p>
     </div>
   </div>
 </section>
@@ -2640,11 +2640,11 @@ footer {
   <div class="setup-grid">
     <div class="setup-card">
       <h3>Download</h3>
-      <p>Get the Windows executable or a Linux package from GitHub Releases. The Windows build and the portable Linux build run from any folder, even a USB drive.</p>
+      <p>Get the Windows executable or a Linux package from GitHub Releases. The Linux builds need glibc 2.39 or newer. The Windows build and the portable Linux build run from any folder, even a USB drive.</p>
     </div>
     <div class="setup-card">
       <h3>Choose a model</h3>
-      <p>Use the built-in AI model or connect Lemonade, Ollama, or cloud APIs for better accuracy. All models run locally.</p>
+      <p>Use the built-in AI model, connect a local model through Lemonade, Ollama or Llama.cpp, or bring your own cloud API key (BYOK) for better accuracy.</p>
     </div>
     <div class="setup-card">
       <h3>Open Aicono</h3>
@@ -2730,7 +2730,7 @@ footer {
       </div>
       <h3 class="pricing-name">Free</h3>
       <div class="pricing-price">$0</div>
-      <p class="pricing-desc">Unlimited use during public preview. Bring your own AI model or run local models. No account, no trial clock.</p>
+      <p class="pricing-desc">Unlimited use during public preview. Run local models or bring your own cloud API key (BYOK). No account, no trial clock.</p>
     </div>
     <div class="pricing-card">
       <div class="pricing-icon">
@@ -2873,7 +2873,7 @@ footer {
   <div style="display:flex;flex-direction:column;gap:var(--space-4);max-width:760px;margin:0 auto;">
     <details class="faq-item">
       <summary>Does Aicono cost anything?</summary>
-      <p>Aicono is completely free to download and use. You can connect local AI models (Lemonade, Ollama, Llama.cpp) that run offline, or use cloud APIs with your own key for better accuracy.</p>
+      <p>Aicono is completely free to download and use. You can run local AI models (Lemonade, Ollama, Llama.cpp) offline, or bring your own cloud API key (BYOK) for better accuracy.</p>
     </details>
     <details class="faq-item">
       <summary>Does Aicono leave my desktop untouched?</summary>
@@ -2885,7 +2885,7 @@ footer {
     </details>
     <details class="faq-item">
       <summary>Can I run Aicono from a USB stick?</summary>
-      <p>Yes. The Windows executable and the portable Linux ELF run from any folder, even a USB stick, with no installation and no admin rights. The .deb and .rpm packages install into the system.</p>
+      <p>Yes. The Windows executable runs from any folder, even a USB stick, with no installation and no admin rights. The portable Linux ELF does the same on glibc 2.39 or newer. The .deb and .rpm packages install into the system.</p>
     </details>
     <details class="faq-item">
       <summary>Is there an installed version for Windows?</summary>
@@ -2893,16 +2893,16 @@ footer {
     </details>
     <details class="faq-item">
       <summary>How do I install Aicono on Linux?</summary>
-      <p>The portable ELF runs after one permission change. The packages install through your package manager.</p>
+      <p>All Linux builds need glibc 2.39 or newer. The portable ELF runs after one permission change. The packages install through your package manager.</p>
       <pre class="cmd">chmod +x Aicono
 ./Aicono</pre>
       <pre class="cmd">sudo dpkg -i Aicono_*_amd64.deb</pre>
       <pre class="cmd">sudo rpm -i Aicono-*.x86_64.rpm</pre>
-      <p>Use the .deb on Debian, Ubuntu and Linux Mint, the .rpm on Fedora, openSUSE and RHEL, and the portable ELF anywhere else.</p>
+      <p>Use the .deb on Debian 13 or newer, Ubuntu 24.04 or newer and Linux Mint 22 or newer. Use the .rpm on Fedora 40 or newer, RHEL 10 or newer and openSUSE Leap 16 or newer.</p>
     </details>
     <details class="faq-item">
       <summary>What AI models are supported?</summary>
-      <p>The built-in lightweight model runs fully offline. For better accuracy, connect Lemonade, Ollama, Llama.cpp, or cloud services like OpenAI and Mistral. The Model Manager lets you browse, favorite, and probe models.</p>
+      <p>The built-in lightweight model runs fully offline. For better accuracy, connect a local backend such as Lemonade, Ollama or Llama.cpp, or bring your own cloud API key (BYOK) for services like OpenAI and Mistral. The Model Manager lets you browse, favorite and probe models.</p>
     </details>
     <details class="faq-item">
       <summary>What happens if Windows Auto-Arrange is on?</summary>

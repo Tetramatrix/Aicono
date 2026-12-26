@@ -12,7 +12,7 @@ On Windows only, Open windows, Taskbar icons and Tray app icons are sources besi
 - Desktop boards on Linux: GNOME with Desktop Icons NG can read and write the desktop through the same platform seam the Windows path uses. XFCE can read the desktop, but Apply works only with a supported layout file; XFCE 4.20 and newer use a layout file Aicono does not write. KDE Plasma and other unsupported Linux desktops are read only: you can review the board, but Apply is disabled. macOS does not support desktop icons: Finder has no supported API for icon placement.
 - 🧠 Advanced Model Management: Connect to multiple cloud, on-prem and local LLM backends including OpenAI, Mistral, Lemonade, Llamacpp, LM Studio, Ollama and many other compatible services. The model manager lists all available models and allows users to activate or deactivate models as needed for specific tasks.
   - Local and On-Prem Services: Lemonade, Llamacpp, LM Studio, Ollama and other self-hosted LLM solutions
-  - Cloud Services: OpenAI, Mistral, Gemini and other cloud-based AI platforms
+  - Cloud Services: OpenAI, Mistral, Gemini and other cloud-based AI platforms with your own API key (BYOK)
   - Flexible Configuration: Easily switch between different AI backends based on your needs, privacy requirements, and performance considerations
 - Managed model downloads: the Model Manager can fetch a managed catalog model without activating it. The row menu offers Download, Retry download and Cancel download, the name cell shows percent, transferred size and speed while the fetch runs, Delete is disabled when the row has no file, and a reload during a fetch picks the row up again.
 - Full WYSIWYG Canvas Editor: direct manipulation of workspace elements. Drag and drop icons between groups, rearrange groups, rename items, and adjust group boundaries with an intuitive visual interface.
@@ -75,7 +75,7 @@ Aicono uses AI models to intelligently classify and group desktop icons based on
 If your system has limited hardware resources, you have two main options:
 
 - Built-in Portable Model: Works fully offline but may classify complex icons as "Miscellaneous"
-- Cloud-based LLMs: Connect to services like OpenAI, Mistral, etc. for high accuracy without local hardware costs
+- Cloud-based LLMs: Bring your own API key (BYOK) to connect services like OpenAI, Mistral, etc. for high accuracy without local hardware costs
 
 ### Model Management
 
@@ -85,7 +85,7 @@ AI Integration: Supports connection to both on-prem and cloud-based AI services:
 
 - Built-in Models: Pre-configured models accessible through the model manager.
 - On-Prem Services: Lemonade, Llamacpp, Ollama, and other self-hosted LLM solutions
-- Cloud Services: OpenAI, Mistral, and other cloud-based AI platforms (paid services provide the best performance)
+- Cloud Services: OpenAI, Mistral and other cloud-based AI platforms with your own API key (BYOK); paid services provide the best performance
 - Configuration: Switch between different AI backends based on requirements
 
 Note: Larger models can provide better classification and grouping, but require more memory and processing power. Processing time is directly proportional to the number of icons - fewer icons result in faster processing. For the best performance, especially with large desktops, we recommend using paid cloud services.
@@ -101,6 +101,7 @@ Note: Larger models can provide better classification and grouping, but require 
 - 📥 Download: https://tetramatrix.github.io/Aicono
 - ⬇️ Direct Windows download: https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono.exe
 - ⬇️ Linux portable plus `.deb` plus `.rpm`: https://github.com/Tetramatrix/Aicono/releases/latest
+- 🐧 Linux builds need glibc 2.39 or newer: Debian 13 or newer, Ubuntu 24.04 or newer, Linux Mint 22 or newer, Fedora 40 or newer, RHEL 10 or newer, and openSUSE Leap 16 or newer.
 - 🏪 Microsoft Store: https://apps.microsoft.com/detail/9N5FS0JJCZQV
 
 ## 🎨 Visual Fine-Tuning with WYSIWYG Canvas Editor
