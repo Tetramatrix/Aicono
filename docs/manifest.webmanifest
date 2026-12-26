@@ -1,7 +1,7 @@
 {
   "name": "Aicono",
   "short_name": "Aicono",
-  "description": "Aicono uses AI to classify and group desktop icons, folders, Git repositories, system logs, music archives, Polymarket markets and live open windows into boards. Desktop boards also work on Linux with GNOME Desktop Icons NG and XFCE, and the Model Manager can download a managed model without activating it. Free, portable, Rust and Tauri.",
+  "description": "Aicono uses AI to classify and group desktop icons on Windows and Linux, plus folders, Git repositories, system logs, music archives, Polymarket markets and live open windows into boards. Apply writes desktop icon positions on Windows, GNOME with Desktop Icons NG, and XFCE with a supported layout file. KDE Plasma and other unsupported Linux desktops are read only, and macOS does not support desktop icons. The Model Manager can download a managed model without activating it. Free, portable, Rust and Tauri.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

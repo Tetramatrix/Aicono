@@ -2,14 +2,14 @@
 
 ![Aicono: an AI grouped desktop board beside the Open windows board](docs/og-card.png)
 
-Aicono organizes what you keep on the desktop and beyond. One classifier reads your sources, groups them with AI, and lays those groups out as boards you can review, rename and reopen. The desktop stays the default on Windows and on Linux with GNOME Desktop Icons NG or XFCE: let the classifier assign categories and arrange the icons into a neat layout without overlaps, then fine-tune every group in the WYSIWYG canvas editor. It runs portable with sane defaults out of the box.
+Aicono organizes what you keep on the desktop and beyond. One classifier reads your sources, groups them with AI, and lays those groups out as boards you can review, rename and reopen. The desktop stays the default: let the classifier assign categories and arrange the icons into a neat layout without overlaps, then fine-tune every group in the WYSIWYG canvas editor. It runs portable with sane defaults out of the box.
 
 On Windows only, Open windows, Taskbar icons and Tray app icons are sources beside desktop icons and folders. Open windows reads the visible windows, classifies and groups them on a canvas, then applies the arrangement back to the real windows. The tray Window Overview is Windows only and keeps that board always on top so you can navigate a messy desktop: zoom, pan or fit the board, then double click a card to bring that real window to the front.
 
 ## Key features
 
 - Zero AI knowledge required: download, extract, run; default settings deliver classification, grouping and layout on Windows 10/11 64-bit.
-- Desktop boards on Linux: GNOME with Desktop Icons NG and XFCE read and write the desktop through the same platform seam the Windows path uses. Other Linux desktops can read the desktop, but Apply is disabled with the reason. macOS is not supported for desktop icons: Finder has no supported API for icon placement.
+- Desktop boards on Linux: GNOME with Desktop Icons NG can read and write the desktop through the same platform seam the Windows path uses. XFCE can read the desktop, but Apply works only with a supported layout file; XFCE 4.20 and newer use a layout file Aicono does not write. KDE Plasma and other unsupported Linux desktops are read only: you can review the board, but Apply is disabled. macOS does not support desktop icons: Finder has no supported API for icon placement.
 - 🧠 Advanced Model Management: Connect to multiple cloud, on-prem and local LLM backends including OpenAI, Mistral, Lemonade, Llamacpp, LM Studio, Ollama and many other compatible services. The model manager lists all available models and allows users to activate or deactivate models as needed for specific tasks.
   - Local and On-Prem Services: Lemonade, Llamacpp, LM Studio, Ollama and other self-hosted LLM solutions
   - Cloud Services: OpenAI, Mistral, Gemini and other cloud-based AI platforms
@@ -19,7 +19,7 @@ On Windows only, Open windows, Taskbar icons and Tray app icons are sources besi
 - WYSIWYG layout editor: adjust grid density and snapping, preview placement, and fine-tune the layout on the canvas.
 - Smart layout engine: places icons neatly without overlaps inside the desktop work area.
 - Native Rust and Tauri shell: the interface is a native desktop application with real windows, a system tray and native menus. It starts faster and keeps a smaller memory footprint than the previous shell, and still ships as one portable executable.
-- One classifier, every source: classify and group desktop icons on Windows and on Linux with GNOME Desktop Icons NG or XFCE, plus folders, local and remote Git repositories, standard and platform logs (Windows 11 System and Application, journald on Linux, macOS unified log), Polymarket public markets, music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, and Installed apps. On Windows only, it also covers Open windows, Taskbar icons and Tray app icons.
+- One classifier, every source: classify and group desktop icons on Windows and Linux, plus folders, local and remote Git repositories, standard and platform logs (Windows 11 System and Application, journald on Linux, macOS unified log), Polymarket public markets, music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, and Installed apps. On Windows only, it also covers Open windows, Taskbar icons and Tray app icons.
 - Open windows source (Windows only): reads the visible windows into cards, classifies and groups them on a canvas just like your desktop, can recapture positions, update grouping, rename groups, move groups, and apply the arrangement back to the real windows.
 - Taskbar icons source (Windows only): reads the pinned shortcuts and running apps in taskbar order into cards, classifies and groups them on a canvas, writes the pinned order back with Apply order, and saves a backup before every write.
 - Tray app icons source (Windows only): reads the icons in your tray area onto a board, backs up the current order, lets you move icons into a new order in an order dialog, and applies the new order or restores the old one.
