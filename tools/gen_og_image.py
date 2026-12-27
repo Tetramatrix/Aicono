@@ -125,7 +125,7 @@ def build(shot_path: Path) -> Image.Image:
     # Supporting line.
     sub = (
         "AI classifies your desktop, folders, Git, logs, music archives, "
-        "Polymarket and open windows into boards you can review and reopen."
+        "Polymarket, Installed apps and open windows into boards you can review and reopen."
     )
     sub_font = font(FONT_REG, 21)
     y = 316
@@ -142,7 +142,7 @@ def build(shot_path: Path) -> Image.Image:
         draw.text((x + 15, 479), label, font=chip_font, fill=MUTED)
         x += tw + 44
 
-    draw.text((MARGIN, 560), "Windows  |  Linux", font=font(FONT_REG, 17), fill=(90, 95, 104))
+    draw.text((MARGIN, 560), "Windows  |  Linux  |  macOS", font=font(FONT_REG, 17), fill=(90, 95, 104))
 
     # Screenshot on the right.
     card = screenshot_card(shot_path, (500, 402))

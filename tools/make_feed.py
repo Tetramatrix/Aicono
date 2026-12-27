@@ -48,8 +48,8 @@ SITE = "https://tetramatrix.github.io/Aicono/"
 RELEASES = "https://github.com/Tetramatrix/Aicono/releases"
 CHANNEL_DESC = (
     "Release notes for Aicono, the free portable AI desktop organizer that classifies and groups "
-    "desktop icons, folders, Git repositories, logs, music archives, Polymarket markets and Open "
-    "windows into boards, built in Rust and Tauri."
+    "desktop icons, folders, Git repositories, logs, music archives, Polymarket markets and "
+    "Installed apps into boards, built in Rust and Tauri."
 )
 
 #: Section headings that are structure, not a feature. Ampersands are compared

@@ -18,13 +18,16 @@ On Windows only, Open windows, Taskbar icons and Tray app icons are sources besi
 - Full WYSIWYG Canvas Editor: direct manipulation of workspace elements. Drag and drop icons between groups, rearrange groups, rename items, and adjust group boundaries with an intuitive visual interface.
 - WYSIWYG layout editor: adjust grid density and snapping, preview placement, and fine-tune the layout on the canvas.
 - Smart layout engine: places icons neatly without overlaps inside the desktop work area.
-- Native Rust and Tauri shell: the interface is a native desktop application with real windows, a system tray and native menus. It starts faster and keeps a smaller memory footprint than the previous shell, and still ships as one portable executable.
+- Native Rust and Tauri shell: the interface is a native desktop application with real windows, a system tray and native menus. It starts faster and keeps a smaller memory footprint than the previous shell, and still ships as a single portable program on Windows and Linux.
+- Right panel: a docked tool panel opens from the title bar in the main and workspace windows. It holds a File Explorer, a Local Browser, a Terminal and a Git Log, each in its own tab. The tab menu adds, switches and closes tabs, drag the panel divider to resize it, and the panel remembers its width, open tabs and active tab between sessions. A folder picked in File Explorer is shared with Terminal and Git Log.
+- Themes and skins: 12 theme identities in six families, each with a dark and a light mode. Every theme carries its own fonts, heading style, corner shape and background pattern. Preview a theme in Appearance, or open Compare all themes to open the Theme Gallery in its own window with the full element specimen for each theme. Boards, 3D graphs and dialogs follow the active theme.
+- Platform support: the app runs on Windows, Linux and macOS. Desktop icon placement works on Windows and Linux; macOS does not support desktop icons because Finder has no supported API for icon placement. Open windows, Taskbar icons, Tray app icons and the Window Overview are Windows only.
 - One classifier, every source: classify and group desktop icons on Windows and Linux, plus folders, local and remote Git repositories, standard and platform logs (Windows 11 System and Application, journald on Linux, macOS unified log), Polymarket public markets, music history archives from ListenBrainz, Spotify, YouTube Music, Apple Music and Last.fm, and Installed apps. On Windows only, it also covers Open windows, Taskbar icons and Tray app icons.
 - Open windows source (Windows only): reads the visible windows into cards, classifies and groups them on a canvas just like your desktop, can recapture positions, update grouping, rename groups, move groups, and apply the arrangement back to the real windows.
 - Taskbar icons source (Windows only): reads the pinned shortcuts and running apps in taskbar order into cards, classifies and groups them on a canvas, writes the pinned order back with Apply order, and saves a backup before every write.
 - Tray app icons source (Windows only): reads the icons in your tray area onto a board, backs up the current order, lets you move icons into a new order in an order dialog, and applies the new order or restores the old one.
 - Window Overview mini map (Windows only): a small always on top tray window shows the saved windows board fit scaled with groups. Use it to navigate a messy desktop: zoom, pan or fit the board, then double click any window to bring that real window to the front. Drag groups, rename them, hide to tray, minimize, or dismiss. The Window Overview never captures itself.
-- Installed apps source: reads the apps installed on your computer on Windows, Linux and MacOS into a board from the canvas menu or the toolbar, groups them, shows each app in the graph by the size it takes on disk, and lets the inspector act on an app from the graph.
+- Installed apps source: reads the apps installed on your computer on Windows, Linux and macOS into a board from the canvas menu or the toolbar, groups them, shows each app in the graph by the size it takes on disk, and lets the inspector act on an app from the graph.
 - A board per source: every source becomes its own board on the canvas, so you can review the categories, rename or drop groups, and reopen the board later without mixing layouts.
 - Source boards keep their arrangement: refreshing a board merges the new read into the layout you made, and Session History reopens, rescans or removes a saved board.
 - 3D graph for every source: every classify and group board also opens as a 3D graph you can rotate, zoom and pan on all axes, with one hub per group. Node size shows storage size and link colour shows age, and the sidebar adds source facts such as file size, listening history, albums and top tracks. Click a hub or a node to inspect it, filter by group, size or age, and double click a file or folder to open it. Folders, music archives, Git repositories, logs, Polymarket markets and Installed apps all open in the same graph. On Windows only, the graph also covers Open windows, Taskbar icons and Tray app icons.
@@ -51,10 +54,17 @@ On Windows only, Open windows, Taskbar icons and Tray app icons are sources besi
 ![Aicono 3D graph of a Spotify and ListenBrainz archive: 6 groups and 3560 artists, sidebar open on the Jam and Funk group](docs/graph_spotify.png)
 ![Aicono 3D graph inspector for one artist: Progressive Rock group with listening history, albums, top tracks and recent plays from the archive](docs/graph_spotify_2.png)
 ![Aicono 3D graph of a remote Git repository: 12 groups and 521 history items, one hub per area of work, node size by storage and link colour by age](docs/remote_git_log_graph.png)
+![Aicono Appearance dialog showing 12 themes grouped by family with dark and light mode controls and a Compare all themes button](docs/appearance.png)
+![Theme Gallery detail view for Memphis Pop showing colour swatches, ink ladder, typography, shape and pattern specimen](docs/theme_gallery.png)
+![Theme Gallery detail view for Club Marquee showing colour swatches, ink ladder, typography, shape and pattern specimen](docs/theme_gallery_2.png)
+![Theme Gallery detail view for Horizon Console showing colour swatches, ink ladder, typography, shape and pattern specimen](docs/theme_gallery_3.png)
+![Aicono right panel File Explorer with a filter field, workspace folder tree and a menu to open an item](docs/right_panel_files.png)
+![Aicono right panel Local Browser with an address bar and the Import browser data dialog](docs/right_panel_browser.webp)
+![Aicono right panel Git log listing uncommitted changed files with added and removed line counts](docs/right_panel_changes.png)
 
 ## Quick start
 
-- Download the portable archive, extract anywhere, and run Aicono.exe.
+- Download the build for your platform: Aicono.exe on Windows, the portable binary or package on Linux, or the Aicono app on macOS. Extract anywhere and run it.
 - Optional: open the Model Manager to configure LLM backends and use the visual editor to fine-tune your desktop layout.
 
 ## Technical Implementation
@@ -96,11 +106,12 @@ Note: Larger models can provide better classification and grouping, but require 
 
 ## 📥 Downloads
 
-- 🆕 Latest version: Aicono.exe v1.1.3
-- 🔢 MD5 Checksum (.exe): `legacy/Aicono.exe.md5`, currently `3132a4eb39f3dbd9140adc17386a3b3b  Aicono.exe`, verify against the current artifact
+- 🆕 Latest version: Aicono.exe v1.1.7
+- 🔢 MD5 Checksum (legacy Aicono.exe): `legacy/Aicono.exe.md5`, currently `3132a4eb39f3dbd9140adc17386a3b3b  Aicono.exe`, verify against the current artifact
 - 📥 Download: https://tetramatrix.github.io/Aicono
 - ⬇️ Direct Windows download: https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono.exe
 - ⬇️ Linux portable plus `.deb` plus `.rpm`: https://github.com/Tetramatrix/Aicono/releases/latest
+- ⬇️ macOS app (Apple Silicon .app): https://github.com/Tetramatrix/Aicono/releases/latest
 - 🐧 Linux builds need glibc 2.39 or newer: Debian 13 or newer, Ubuntu 24.04 or newer, Linux Mint 22 or newer, Fedora 40 or newer, RHEL 10 or newer, and openSUSE Leap 16 or newer.
 - 🏪 Microsoft Store: https://apps.microsoft.com/detail/9N5FS0JJCZQV
 

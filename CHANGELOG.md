@@ -2,6 +2,26 @@
 
 Download and overview: https://tetramatrix.github.io/Aicono/
 
+📅 27.12.26 - Version 1.1.7
+
+🆕 New Features
+🆕 Theme Gallery In Its Own Window: Appearance offers twelve theme identities with matched fonts, shapes, graphics, graph colours and motion. The theme gallery now opens in a native window with a close button.
+
+🔄 Improvements & Changes
+🔄 Fallback Chains Are Grouped: the health dashboard groups fallback chain rows into Chat, Routing, Quality and Status tabs, shows a count on each tab and lists every role slot. A tab switch no longer reloads the panel.
+🔄 Retired Role Models Stay Visible: a role binding to a model this install cannot reach stays as a pinned row marked unavailable. The row menu offers Clear <Role>, so the role falls back to its default.
+🔄 Better Linux And macOS Support: Linux resolves the desktop folder and the GNOME extension location from the XDG paths, shows launcher names without the .desktop suffix, and opens the selected folder in ptyxis, kgx and other terminal emulators. Installed Apps reveal uses gio open when xdg-open is missing, the Desktop icons menu item names the host reason when desktop access is not available, and update downloads point at the correct site or the latest Aicono release. macOS builds carry the Aicono app name and version file, convert the brand icon to .icns and pad a non-square icon instead of stretching it.
+🔄 ListenBrainz Export Progress: an export now stores its real date range and shows building, downloading and importing phases with chunk counts. The progress and phase survive a restart, and an existing export is reused from its stored range.
+🔄 The Composition Board Refits On Resize: the composition board refits when the stage is measured and on every stage resize while the camera stays automatic. Reset View uses the same fit.
+🔄 Fit And Reset View Avoid Board Controls: the canvas measures the floating board controls and fits the content into the largest free area around them. An automatic camera refits when a control appears or resizes.
+
+🐛 Bug Fixes
+🐛 Grouped Cards Answer A Double Click In The Overview: at overview zoom a double click on a grouped card now reaches the card and acts on it instead of stopping at the group frame.
+🐛 Exports Do Not Approve A Reuse On A Guess: a legacy export range inferred from another import no longer approves a reuse, and an adopted export keeps its own bounds through the import and later reuse.
+
+🔒 Security & Stability
+🔒 Linux And macOS Start Without Windows Modules: the taskbar, tray and window backends load without errors on hosts that do not have Windows, and remaining Windows calls are guarded on POSIX hosts.
+
 📅 15.12.26 - Version 1.1.6
 
 🆕 New Features

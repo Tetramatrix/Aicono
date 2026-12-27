@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://tetramatrix.github.io/Aicono/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://tetramatrix.github.io/Aicono/desktop_clutter.png</image:loc></image:image>
@@ -23,10 +23,19 @@
     <image:image><image:loc>https://tetramatrix.github.io/Aicono/remote_git_log_graph.png</image:loc></image:image>
     <image:image><image:loc>https://tetramatrix.github.io/Aicono/installed_apps.png</image:loc></image:image>
     <image:image><image:loc>https://tetramatrix.github.io/Aicono/tray_apps.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/taskbar_icons.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/appearance.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/theme_gallery.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/theme_gallery_2.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/theme_gallery_3.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/right_panel_files.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/right_panel_browser.webp</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/right_panel_browser_settings.png</image:loc></image:image>
+    <image:image><image:loc>https://tetramatrix.github.io/Aicono/right_panel_changes.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://tetramatrix.github.io/Aicono/support.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

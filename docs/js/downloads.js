@@ -4,7 +4,7 @@
  * https://github.com/Tetramatrix/Aicono/releases/latest/download/Aicono.exe
  * so a new release needs no site change. This module reads the latest
  * published release and keeps that link correct even when the asset name
- * carries the version, maps the Linux portable, .deb and .rpm roles to the
+ * carries the version, maps the macOS zip and the Linux portable, .deb and .rpm roles to the
  * asset that release actually contains and refreshes the labels marked
  * data-download-label, fills the version pills from VER_Aicono.txt, and
  * drives the Windows and Linux download dialogs.
@@ -29,21 +29,39 @@
 
   var ROLE_TESTS = {
     windows: /\.exe$/i,
+    macos: /\.zip$/i,
     'linux-portable': /^aicono$/i,
     'linux-deb': /\.deb$/i,
     'linux-rpm': /\.rpm$/i
   };
 
+  var ROLE_PREFERENCES = {
+    windows: [/^aicono\.exe$/i],
+    macos: [/^aicono.*\.zip$/i, /macos|darwin|osx/i],
+    'linux-portable': [/^aicono$/i, /(?:linux|x86_64|amd64)/i],
+    'linux-deb': [/amd64|x86_64/i],
+    'linux-rpm': [/x86_64|amd64/i]
+  };
+
   function pickAsset(assets, role) {
     var test = ROLE_TESTS[role || 'windows'];
     if (!test || !assets || typeof assets.length !== 'number') return null;
-    for (var i = 0; i < assets.length; i++) {
+    var matches = [];
+    var i;
+    for (i = 0; i < assets.length; i++) {
       var asset = assets[i];
       if (asset && typeof asset.name === 'string' && test.test(asset.name)) {
-        return asset;
+        matches.push(asset);
       }
     }
-    return null;
+    if (!matches.length) return null;
+    var preferences = ROLE_PREFERENCES[role || 'windows'] || [];
+    for (i = 0; i < preferences.length; i++) {
+      for (var k = 0; k < matches.length; k++) {
+        if (preferences[i].test(matches[k].name)) return matches[k];
+      }
+    }
+    return matches[0];
   }
 
   function trimRelease(release) {
